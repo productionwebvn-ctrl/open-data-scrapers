@@ -1,6 +1,49 @@
 {
-  "name": "New Grants.gov opportunities → Google Sheets (weekly, Apify)",
+  "name": "Weekly Grants.gov watch: new funding opportunities → Google Sheets (Apify)",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## Weekly Grants.gov watch → Google Sheet\n### How it works\nFor grant writers, nonprofits, universities and small businesses that apply for US federal funding. Every Monday morning the Apify Actor **Grants.gov Scraper** searches Grants.gov for your keywords (posted and forecasted opportunities) and, with `onlyNew: true`, returns only opportunities that appeared since the previous run. Each one is appended to a Google Sheet, keyed by `opportunityNumber`, so a re-run never duplicates a row. The sheet gets title, agency, status, open and close dates, award ceiling and floor, estimated total funding, eligibility, contact and the Grants.gov link. Result: a living list of relevant grants with deadlines, without visiting Grants.gov every week.\n\n### Setup\n1. Install the Apify community node and add an **Apify API** credential (details in the note below).\n2. In **Keywords and sheet**, replace the example keywords and paste your Google Sheet ID (the long part of its URL). Create a tab named `Grants` in that sheet.\n3. Add a Google Sheets credential in **Append to Google Sheet**.\n4. Run once manually to fill the sheet with current opportunities, then activate.\nThe Actor is free to run at the moment; you pay only Apify compute (a few cents for 200 grants).\n\n### Customization\nAdd `closingWithinDays: 30` to the Actor input for a deadline view, or `agencies` / `eligibilities` filters. Send a Slack or email digest after the sheet node. Docs and example output: https://productionwebvn-ctrl.github.io/open-data-scrapers/grants-gov-scraper/?utm_source=n8n&utm_medium=template&utm_campaign=grants\n",
+        "width": 600,
+        "height": 720
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Community node and credential\n**Community node.** This template uses the Apify node from the package `@apify/n8n-nodes-apify` (tested with version 0.10.2 on n8n 2.50.20). Self-hosted: Settings → Community nodes → Install → enter the package name. n8n Cloud: it is listed in the community node registry; enable \"Verified community nodes visibility\" in admin settings, then search for Apify. Installation guide: https://docs.n8n.io/integrations/community-nodes/installation/gui-install/ . Credential: Apify API with a token from https://console.apify.com/settings/integrations .\n\n![Workflow](https://productionwebvn-ctrl.github.io/open-data-scrapers/assets/img/n8n/grants-to-google-sheets.png)",
+        "width": 600,
+        "height": 420
+      },
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Paste your sheet ID\nThe sheet needs a tab named `Grants`. Rows are matched on `opportunityNumber`.",
+        "width": 300,
+        "height": 160,
+        "color": 3
+      },
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        680,
+        -120
+      ]
+    },
     {
       "parameters": {
         "rule": {
@@ -26,6 +69,40 @@
     },
     {
       "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "g1",
+              "name": "keywords",
+              "value": "={{ ['climate', 'water', 'rural health'] }}",
+              "type": "array"
+            },
+            {
+              "id": "g2",
+              "name": "spreadsheetId",
+              "value": "REPLACE_WITH_YOUR_SPREADSHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "g3",
+              "name": "maxItems",
+              "value": 200,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Keywords and sheet",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
         "resource": "Actors",
         "operation": "Run actor and get dataset",
         "actorId": {
@@ -36,13 +113,13 @@
           "cachedResultUrl": "https://console.apify.com/actors/6LPOaXwlmxtMCU0Pm/input"
         },
         "actorInputMode": "json",
-        "customBody": "{\n  \"keywords\": [\n    \"climate\",\n    \"water\",\n    \"rural health\"\n  ],\n  \"statuses\": [\n    \"posted\",\n    \"forecasted\"\n  ],\n  \"onlyNew\": true,\n  \"includeDetails\": true,\n  \"maxItems\": 200\n}"
+        "customBody": "={{ JSON.stringify({ keywords: $json.keywords, statuses: ['posted', 'forecasted'], onlyNew: true, includeDetails: true, maxItems: $json.maxItems }) }}"
       },
-      "name": "New grants this week",
+      "name": "Read new grants",
       "type": "@apify/n8n-nodes-apify.apify",
       "typeVersion": 1,
       "position": [
-        240,
+        460,
         300
       ],
       "credentials": {
@@ -50,14 +127,16 @@
           "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
           "name": "Apify account"
         }
-      }
+      },
+      "notesInFlow": false,
+      "notes": ""
     },
     {
       "parameters": {
         "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
-          "value": "REPLACE_WITH_SPREADSHEET_ID",
+          "value": "={{ $('Keywords and sheet').item.json.spreadsheetId }}",
           "mode": "id"
         },
         "sheetName": {
@@ -78,7 +157,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        480,
+        700,
         300
       ],
       "credentials": {
@@ -87,20 +166,6 @@
           "name": "Google Sheets account"
         }
       }
-    },
-    {
-      "parameters": {
-        "content": "## Weekly grant watch\nEvery Monday the Actor pulls Grants.gov opportunities for your keywords; `onlyNew: true` means only opportunities that appeared since the last run. Rows land in a sheet keyed by `opportunityNumber`, with title, agency, close date, award ceiling, eligibility and the Grants.gov link.\n\nCreate a sheet with a tab named `Grants` and paste its ID. Change `keywords`, add `closingWithinDays` for a deadline view.\n\nFree to run at the moment. Docs: https://productionwebvn-ctrl.github.io/open-data-scrapers/grants-gov-scraper/?utm_source=n8n&utm_medium=template&utm_campaign=grants",
-        "width": 680,
-        "height": 240
-      },
-      "name": "Note",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        0,
-        0
-      ]
     }
   ],
   "connections": {
@@ -108,14 +173,25 @@
       "main": [
         [
           {
-            "node": "New grants this week",
+            "node": "Keywords and sheet",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "New grants this week": {
+    "Keywords and sheet": {
+      "main": [
+        [
+          {
+            "node": "Read new grants",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read new grants": {
       "main": [
         [
           {

@@ -1,6 +1,79 @@
 {
-  "name": "New jobs at target companies → Slack alert (Apify Career Site Jobs Scraper)",
+  "name": "New jobs on company career sites → Slack alerts (Apify, only new postings)",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## Hiring alerts: new jobs on company career sites → Slack\n### How it works\nFor sales, recruiting and job seekers who watch specific companies. Every 12 hours the Apify Actor **Career Site Jobs Scraper** reads the companies' own career pages (Greenhouse, Lever, Ashby, Workday, SAP SuccessFactors, Oracle HCM, Personio, Workable, Recruitee, SmartRecruiters, Teamtailor), filters by your keywords and, with `onlyNew: true`, returns only jobs it has not seen before. The Actor keeps that memory on Apify, so no database is needed here. Each new job becomes one Slack message with title, location, hiring system and link. Result: a channel that shows hiring signals the day they appear.\n\n### Setup\n1. Install the Apify community node and add an **Apify API** credential (details in the note below).\n2. In **Companies and keywords**, replace the example companies (names, domains or career-page URLs) and keywords.\n3. Add a Slack credential in **Post to Slack** and set your channel.\n4. Run once manually: the first run returns every current job, because there is nothing to compare with yet. Activate the schedule after that.\nThe Actor is free to run at the moment; you pay only Apify compute (a run like this costs a fraction of a cent).\n\n### Customization\nAdd `locations`, `remoteOnly: true` or `postedWithinDays` to the Actor input. Replace Slack with Email, Telegram or a Google Sheet. Docs and example output: https://productionwebvn-ctrl.github.io/open-data-scrapers/company-jobs-tracker/?utm_source=n8n&utm_medium=template&utm_campaign=jobs\n",
+        "width": 600,
+        "height": 700
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Community node and credential\n**Community node.** This template uses the Apify node from the package `@apify/n8n-nodes-apify` (tested with version 0.10.2 on n8n 2.50.20). Self-hosted: Settings → Community nodes → Install → enter the package name. n8n Cloud: it is listed in the community node registry; enable \"Verified community nodes visibility\" in admin settings, then search for Apify. Installation guide: https://docs.n8n.io/integrations/community-nodes/installation/gui-install/ . Credential: Apify API with a token from https://console.apify.com/settings/integrations .\n\n![Workflow](https://productionwebvn-ctrl.github.io/open-data-scrapers/assets/img/n8n/new-jobs-to-slack.png)",
+        "width": 600,
+        "height": 420
+      },
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        660
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Read only new jobs\nThe Actor reads the companies' career pages and remembers what it returned. Keywords are matched in the job title (set `searchInDescription: true` to search descriptions too).",
+        "width": 640,
+        "height": 330,
+        "color": 7
+      },
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Alert\nOne message per new job. Nothing is sent when there are no new jobs.",
+        "width": 560,
+        "height": 330,
+        "color": 7
+      },
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Set your channel\nChange `#hiring-signals` to a channel your Slack credential can post to before activating.",
+        "width": 300,
+        "height": 160,
+        "color": 3
+      },
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -120
+      ]
+    },
     {
       "parameters": {
         "rule": {
@@ -22,6 +95,40 @@
     },
     {
       "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "companies",
+              "value": "={{ ['stripe', 'https://boards.greenhouse.io/vercel', 'https://jobs.lever.co/plaid'] }}",
+              "type": "array"
+            },
+            {
+              "id": "c2",
+              "name": "keywords",
+              "value": "={{ ['engineer', 'data'] }}",
+              "type": "array"
+            },
+            {
+              "id": "c3",
+              "name": "maxItems",
+              "value": 200,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Companies and keywords",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
         "resource": "Actors",
         "operation": "Run actor and get dataset",
         "actorId": {
@@ -32,13 +139,13 @@
           "cachedResultUrl": "https://console.apify.com/actors/k9l9UmEw5chRThEqU/input"
         },
         "actorInputMode": "json",
-        "customBody": "{\n  \"companies\": [\n    \"stripe\",\n    \"https://boards.greenhouse.io/vercel\",\n    \"https://jobs.lever.co/plaid\"\n  ],\n  \"keywords\": [\n    \"engineer\",\n    \"data\"\n  ],\n  \"onlyNew\": true,\n  \"maxItems\": 200,\n  \"descriptionFormat\": \"text\"\n}"
+        "customBody": "={{ JSON.stringify({ companies: $json.companies, keywords: $json.keywords, onlyNew: true, maxItems: $json.maxItems, descriptionFormat: 'text' }) }}"
       },
-      "name": "New jobs since last run",
+      "name": "Read new jobs",
       "type": "@apify/n8n-nodes-apify.apify",
       "typeVersion": 1,
       "position": [
-        240,
+        460,
         300
       ],
       "credentials": {
@@ -46,7 +153,9 @@
           "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
           "name": "Apify account"
         }
-      }
+      },
+      "notesInFlow": false,
+      "notes": ""
     },
     {
       "parameters": {
@@ -58,7 +167,7 @@
           },
           "conditions": [
             {
-              "id": "c1",
+              "id": "f1",
               "leftValue": "={{ $json.title }}",
               "rightValue": "",
               "operator": {
@@ -72,11 +181,11 @@
         },
         "options": {}
       },
-      "name": "Any new job?",
+      "name": "Keep real job rows",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.2,
       "position": [
-        480,
+        700,
         300
       ]
     },
@@ -95,7 +204,7 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.3,
       "position": [
-        720,
+        940,
         300
       ],
       "credentials": {
@@ -104,20 +213,6 @@
           "name": "Slack account"
         }
       }
-    },
-    {
-      "parameters": {
-        "content": "## Hiring alerts from career sites\nThe Actor reads jobs straight from each company's own career site (Greenhouse, Lever, Ashby, Workday, SAP SuccessFactors, Oracle HCM, Personio and more) and, with `onlyNew: true`, returns only jobs it has not seen before. State is kept between runs on Apify, so this workflow needs no database. The very first run returns every job it sees (there is nothing to compare with yet): run it once manually before you activate the schedule, so Slack gets only the new ones afterwards.\n\nEdit the `companies` list (names, career-page URLs or domains) and `keywords`. Replace Slack with Email, Telegram or Google Sheets if you prefer.\n\nFree to run at the moment. Docs: https://productionwebvn-ctrl.github.io/open-data-scrapers/company-jobs-tracker/?utm_source=n8n&utm_medium=template&utm_campaign=jobs",
-        "width": 680,
-        "height": 250
-      },
-      "name": "Note",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        0,
-        0
-      ]
     }
   ],
   "connections": {
@@ -125,25 +220,36 @@
       "main": [
         [
           {
-            "node": "New jobs since last run",
+            "node": "Companies and keywords",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "New jobs since last run": {
+    "Companies and keywords": {
       "main": [
         [
           {
-            "node": "Any new job?",
+            "node": "Read new jobs",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Any new job?": {
+    "Read new jobs": {
+      "main": [
+        [
+          {
+            "node": "Keep real job rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep real job rows": {
       "main": [
         [
           {

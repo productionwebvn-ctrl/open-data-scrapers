@@ -1,6 +1,64 @@
 {
-  "name": "Company websites → contacts → verified emails (Apify, free Actors)",
+  "name": "Find company contacts on websites and verify the emails (two free Apify Actors)",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## Company websites → contacts → verified emails\n### How it works\nFor founders, sales and marketing people who start from a list of company websites and need emails they can actually write to. The workflow runs two Apify Actors in sequence. **Website Contact Finder** reads each site's home, contact, about and imprint pages and returns one row per company: emails with the page they were found on, phones, social profiles, address and VAT ID. A Code node turns that into one row per email address. **Email Validator** then checks every address: syntax, domain, mail server (MX), disposable and role addresses, typo suggestions, and gives a 0-100 score. A final filter keeps addresses with a score of 70 or more. Result: a short list of deliverable company emails with the company they belong to. Neither Actor uses a browser, proxies or logins; only pages the companies publish.\n\n### Setup\n1. Install the Apify community node and add an **Apify API** credential (details in the note below); select it in both Apify nodes.\n2. In **List of company websites**, replace the three example sites with yours (or feed the list from a Google Sheet or CSV node).\n3. Run with **Test workflow** and open the last node to see the result. Export it or connect a CRM or sheet node.\nBoth Actors are free to run at the moment; you pay only Apify compute (about a cent for ten websites).\n\n### Customization\nLower the score threshold in **Keep score ≥ 70** to get more addresses, or filter on `isRoleAddress` to drop info@ style mailboxes. Set `maxPagesPerWebsite` higher for large sites. Docs and example output: https://productionwebvn-ctrl.github.io/open-data-scrapers/website-contact-finder/?utm_source=n8n&utm_medium=template&utm_campaign=contacts\n",
+        "width": 600,
+        "height": 760
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Community node and credential\n**Community node.** This template uses the Apify node from the package `@apify/n8n-nodes-apify` (tested with version 0.10.2 on n8n 2.50.20). Self-hosted: Settings → Community nodes → Install → enter the package name. n8n Cloud: it is listed in the community node registry; enable \"Verified community nodes visibility\" in admin settings, then search for Apify. Installation guide: https://docs.n8n.io/integrations/community-nodes/installation/gui-install/ . Credential: Apify API with a token from https://console.apify.com/settings/integrations .\n\n![Workflow](https://productionwebvn-ctrl.github.io/open-data-scrapers/assets/img/n8n/contacts-to-verified-emails.png)",
+        "width": 600,
+        "height": 420
+      },
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Find contacts\nOne row per website with every email and where it was found. Sites without any contact details are dropped.",
+        "width": 520,
+        "height": 330,
+        "color": 7
+      },
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Verify\nOne row per address, checked for syntax, mail server, disposable and role mailboxes, scored 0-100.",
+        "width": 900,
+        "height": 330,
+        "color": 7
+      },
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        700,
+        120
+      ]
+    },
     {
       "parameters": {},
       "name": "When clicking 'Test workflow'",
@@ -18,7 +76,7 @@
             {
               "id": "a1",
               "name": "websites",
-              "value": "={{ ['https://www.shopify.com','https://www.notion.so','https://www.basecamp.com'] }}",
+              "value": "={{ ['https://www.shopify.com', 'https://www.notion.so', 'https://www.basecamp.com'] }}",
               "type": "array"
             }
           ]
@@ -59,11 +117,13 @@
           "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
           "name": "Apify account"
         }
-      }
+      },
+      "notesInFlow": false,
+      "notes": ""
     },
     {
       "parameters": {
-        "jsCode": "// one row per email address, keep the company\nconst out = [];\nfor (const item of $input.all()) {\n  const site = item.json;\n  for (const e of (site.emails || [])) {\n    out.push({ json: { email: e.email || e, website: site.website || site.url, company: site.companyName || site.name || null, primary: site.primaryEmail === (e.email || e) } });\n  }\n}\nreturn out;"
+        "jsCode": "// One row per email address, keeping the company it came from\nconst out = [];\nfor (const item of $input.all()) {\n  const site = item.json;\n  for (const e of (site.emails || [])) {\n    out.push({ json: {\n      email: e.email,\n      website: site.website,\n      company: site.companyName || null,\n      foundOn: e.foundOn || null,\n      primary: site.primaryEmail === e.email,\n    } });\n  }\n}\nreturn out;"
       },
       "name": "One row per email",
       "type": "n8n-nodes-base.code",
@@ -112,7 +172,9 @@
           "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
           "name": "Apify account"
         }
-      }
+      },
+      "notesInFlow": false,
+      "notes": ""
     },
     {
       "parameters": {
@@ -124,7 +186,7 @@
           },
           "conditions": [
             {
-              "id": "c1",
+              "id": "s1",
               "leftValue": "={{ $json.score }}",
               "rightValue": 70,
               "operator": {
@@ -137,26 +199,12 @@
         },
         "options": {}
       },
-      "name": "Score ≥ 70",
+      "name": "Keep score ≥ 70",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.2,
       "position": [
         1380,
         300
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## Contacts → verified emails\n1. Install the **Apify** community node (`@apify/n8n-nodes-apify`) and add your Apify API token as a credential.\n2. Put your websites in the **List of company websites** node (or replace it with a Google Sheets / CSV node).\n3. Run. Output: one row per email with `score` (0-100), `verdict`, MX check and the company it came from.\n\nBoth Actors are free to run at the moment (you pay only Apify compute, usually cents). Docs and examples: https://productionwebvn-ctrl.github.io/open-data-scrapers/website-contact-finder/?utm_source=n8n&utm_medium=template&utm_campaign=contacts",
-        "width": 640,
-        "height": 230
-      },
-      "name": "Note",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        0,
-        0
       ]
     }
   ],
@@ -220,7 +268,7 @@
       "main": [
         [
           {
-            "node": "Score ≥ 70",
+            "node": "Keep score ≥ 70",
             "type": "main",
             "index": 0
           }
