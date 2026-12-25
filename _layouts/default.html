@@ -37,6 +37,21 @@
         <p>{{ page.n8n.text }} <a href="{{ page.n8n.file | relative_url }}" download>Download the workflow JSON</a> and import it in n8n (Workflow menu → Import from file). It uses the official Apify node; add your Apify API token as the credential.</p>
       </section>
       {% endif %}
+      {% if page.store_url and page.url != "/" %}
+      <section class="mcp">
+        <h2 id="use-with-ai-agents">Use it from an AI agent (MCP)</h2>
+        <p>Claude, Cursor and other MCP clients can call this Actor as a tool through the Apify MCP server. Add this server to your client (replace the token with your own from <a href="https://console.apify.com/settings/integrations" rel="noopener">Apify Console → Settings → Integrations</a>, or leave the header out to sign in with OAuth on first use):</p>
+        <pre><code>{
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com?tools=best_celerytop/{{ page.url | remove: "/" }}",
+      "headers": { "Authorization": "Bearer &lt;APIFY_TOKEN&gt;" }
+    }
+  }
+}</code></pre>
+        <p>The tool appears as <code>best_celerytop--{{ page.url | remove: "/" }}</code>; the agent sees the same input fields as the form. <a href="{{ '/mcp/' | relative_url }}">One config for all 26 tools and how it works.</a></p>
+      </section>
+      {% endif %}
       {% if page.related %}
       <section class="related">
         <h2 id="works-well-with">Works well with</h2>
