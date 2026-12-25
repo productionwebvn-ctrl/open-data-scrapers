@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap" as="style" type="text/css" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    {% if site.goatcounter %}<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>{% endif %}
   </head>
   <body>
     <a id="skip-to-content" href="#content">Skip to the content.</a>
@@ -17,15 +18,25 @@
       <nav class="site-nav">
         <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/favicon.png' | relative_url }}" alt="" width="22" height="22"> Open Data Scrapers</a>
         <a href="{{ '/#all-26-tools-by-category' | relative_url }}">All 26 tools</a>
-        <a href="https://apify.com/best_celerytop?utm_source=open-data-scrapers&amp;utm_medium=github-pages&amp;utm_campaign=nav" rel="noopener">Apify Store</a>
+        <a href="https://apify.com/best_celerytop?utm_source=open-data-scrapers&amp;utm_medium=github-pages&amp;utm_campaign=nav" rel="noopener" data-goatcounter-click="apify-nav">Apify Store</a>
         <a href="{{ site.github.repository_url }}" rel="noopener">GitHub</a>
       </nav>
       <h1 class="project-name">{{ page.title | default: site.title }}</h1>
       {% if page.description %}<p class="project-tagline">{{ page.description }}</p>{% endif %}
-      {% if page.store_url %}<a href="{{ page.store_url }}" class="btn btn-primary" rel="noopener">{{ page.store_label | default: "Run it free on Apify" }}</a>{% endif %}
+      {% assign slug = page.url | remove: "/" | default: "home" %}{% if slug == "" %}{% assign slug = "home" %}{% endif %}
+      {% if page.store_url %}<a href="{{ page.store_url }}" class="btn btn-primary" rel="noopener" data-goatcounter-click="apify-{{ slug }}" data-goatcounter-title="Top button: {{ page.title }}">{{ page.store_label | default: "Run it free on Apify" }}</a>{% endif %}
     </header>
     <main id="content" class="main-content" role="main">
+      {% if page.shot %}
+      <figure class="shot"><a href="{{ page.shot | relative_url }}"><img src="{{ page.shot | relative_url }}" alt="Example output of {{ page.title }}" loading="eager"></a><figcaption>{{ page.shot_caption }}</figcaption></figure>
+      {% endif %}
       {{ content }}
+      {% if page.n8n %}
+      <section class="automation">
+        <h2 id="ready-made-automation">Ready-made n8n workflow</h2>
+        <p>{{ page.n8n.text }} <a href="{{ page.n8n.file | relative_url }}" download>Download the workflow JSON</a> and import it in n8n (Workflow menu → Import from file). It uses the official Apify node; add your Apify API token as the credential.</p>
+      </section>
+      {% endif %}
       {% if page.related %}
       <section class="related">
         <h2 id="works-well-with">Works well with</h2>
@@ -35,10 +46,10 @@
       </section>
       {% endif %}
       {% if page.store_url and page.url != "/" %}
-      <p class="bottom-cta"><a class="btn-store" href="{{ page.store_url }}" rel="noopener">Run it free on Apify</a> <a class="more" href="{{ '/' | relative_url }}">All 26 tools</a></p>
+      <p class="bottom-cta"><a class="btn-store" href="{{ page.store_url }}" rel="noopener" data-goatcounter-click="apify-{{ slug }}" data-goatcounter-title="Bottom button: {{ page.title }}">Run it free on Apify</a> <a class="more" href="{{ '/' | relative_url }}">All 26 tools</a></p>
       {% endif %}
       <footer class="site-footer">
-        <span class="site-footer-owner"><a href="{{ '/' | relative_url }}">Open Data Scrapers</a>: 26 Apify Actors for public data by <a href="https://apify.com/best_celerytop?utm_source=open-data-scrapers&amp;utm_medium=github-pages&amp;utm_campaign=footer" rel="noopener">best_celerytop</a>. Independent tools, not affiliated with the data sources. Data belongs to its owners; use it in line with each source's terms and your local laws.</span>
+        <span class="site-footer-owner"><a href="{{ '/' | relative_url }}">Open Data Scrapers</a>: 26 Apify Actors for public data by <a href="https://apify.com/best_celerytop?utm_source=open-data-scrapers&amp;utm_medium=github-pages&amp;utm_campaign=footer" rel="noopener" data-goatcounter-click="apify-footer">best_celerytop</a>. Independent tools, not affiliated with the data sources. Data belongs to its owners; use it in line with each source's terms and your local laws.</span>
         <span class="site-footer-credits">Source on <a href="{{ site.github.repository_url }}">GitHub</a>.</span>
       </footer>
     </main>
