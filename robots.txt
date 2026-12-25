@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://productionwebvn-ctrl.github.io/open-data-scrapers/sitemap.xml
