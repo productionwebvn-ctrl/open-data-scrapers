@@ -46,6 +46,10 @@ store_label: "Browse all 26 on Apify"
   </div>
 </div>
 
+## Open datasets
+
+Five real, downloadable tables built with these Actors (federal grants, recruiting clinical trials, top VS Code extensions, Hugging Face models, Firefox add-ons): [see the datasets →](datasets/)
+
 ## Use them from AI agents
 
 Claude, Cursor and other MCP clients can call any of these Actors as tools through the Apify MCP server. [Ready-made configs for one tool or all 26 →](mcp/)
