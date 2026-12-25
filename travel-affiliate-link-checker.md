@@ -3,13 +3,13 @@ layout: default
 title: "Travel Affiliate Link Checker: Booking, GYG, Viator, Klook IDs"
 description: "Affiliate link audit for travel blogs. Crawls your site and lists every Booking.com, GetYourGuide, Viator, Klook, 12Go, Stay22, Travelpayouts, Agoda, Trip.com and Amazon link with its affiliate ID: links without an ID, links with someone else's ID, broken links, missing rel=sponsored."
 permalink: /travel-affiliate-link-checker/
+store_url: https://apify.com/best_celerytop/travel-affiliate-link-checker?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=travel-affiliate-link-checker
+related:
+  - title: "Website Screenshot & Change Monitor: Full Page, Element, Diff"
+    url: /website-screenshot-change-monitor/
+  - title: "Domain Availability Checker, WHOIS & DNS: Age, Expiry, DKIM"
+    url: /domain-whois-dns-lookup/
 ---
-
-# Travel Affiliate Link Checker: Booking, GYG, Viator, Klook IDs
-
-Affiliate link audit for travel blogs. Crawls your site and lists every Booking.com, GetYourGuide, Viator, Klook, 12Go, Stay22, Travelpayouts, Agoda, Trip.com and Amazon link with its affiliate ID: links without an ID, links with someone else's ID, broken links, missing rel=sponsored.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/travel-affiliate-link-checker?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=travel-affiliate-link-checker" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Give it your travel blog. It reads every page from your sitemap, finds every affiliate link and widget, and tells you which affiliate ID each one carries and whether it still works. One row per distinct link, sorted so the problems come first.
 
@@ -83,7 +83,7 @@ Outbound links to any other site are counted and, if you turn on **Also list oth
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -101,6 +101,3 @@ Lasso monitors link health mainly for Amazon and large networks; Affilimate trac
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

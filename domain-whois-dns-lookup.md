@@ -3,13 +3,15 @@ layout: default
 title: "Domain Availability Checker, WHOIS & DNS: Age, Expiry, DKIM"
 description: "Domain availability checker, bulk WHOIS lookup and DNS checker in one. Test name ideas across many zones and keep the free ones, or check domain age, expiry, registrar and status over RDAP (the successor of WHOIS), plus MX, email provider, SPF, DMARC and DKIM. No API key."
 permalink: /domain-whois-dns-lookup/
+store_url: https://apify.com/best_celerytop/domain-whois-dns-lookup?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=domain-whois-dns-lookup
+related:
+  - title: "Website Contact Finder & Email Extractor: Phones, Socials"
+    url: /website-contact-finder/
+  - title: "Email Validator & Verifier: Syntax, MX, Disposable, Typo Check"
+    url: /email-validator-no-smtp/
+  - title: "Company Research Report by Domain: Jobs, Contacts, News, Apps"
+    url: /company-research-report/
 ---
-
-# Domain Availability Checker, WHOIS & DNS: Age, Expiry, DKIM
-
-Domain availability checker, bulk WHOIS lookup and DNS checker in one. Test name ideas across many zones and keep the free ones, or check domain age, expiry, registrar and status over RDAP (the successor of WHOIS), plus MX, email provider, SPF, DMARC and DKIM. No API key.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/domain-whois-dns-lookup?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=domain-whois-dns-lookup" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 One Actor for three jobs. Test brand or project name ideas across many zones (.com, .io, .ai, .dev and any other TLD) and keep only the names that are free. Check a list of domains for registration data from RDAP, the registries' official successor of WHOIS: age, expiry, registrar, status, nameservers. And read each domain's DNS and email setup: MX, email provider, SPF, DMARC and the DKIM selectors in use.
 
@@ -39,8 +41,6 @@ No login, no browser, no proxies, no API keys.
 ### Example input
 
 Domain check:
-
-
 
 Availability check, free names only:
 
@@ -94,7 +94,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -127,6 +127,3 @@ Keep `includeDns` on. `hasDkim`, `dkimSelectors` and `dkimServices` show which o
 **Can I use it from n8n or an AI agent?**
 Yes. Pass the domains in through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

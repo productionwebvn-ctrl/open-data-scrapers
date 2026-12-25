@@ -3,13 +3,15 @@ layout: default
 title: "Website Screenshot & Change Monitor: Full Page, Element, Diff"
 description: "Screenshots of many URLs in one run: full page or one element by CSS selector; PNG, JPEG, WebP or PDF; desktop, tablet, phone or several devices per run; locale and time zone; cookie banners hidden. Each page is compared with its previous capture: change in percent plus a red diff image."
 permalink: /website-screenshot-change-monitor/
+store_url: https://apify.com/best_celerytop/website-screenshot-change-monitor?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=website-screenshot-change-monitor
+related:
+  - title: "Google News Monitor: Brand Alerts, Publisher Links & Text"
+    url: /google-news-keyword-monitor/
+  - title: "Travel Affiliate Link Checker: Booking, GYG, Viator, Klook IDs"
+    url: /travel-affiliate-link-checker/
+  - title: "Company Research Report by Domain: Jobs, Contacts, News, Apps"
+    url: /company-research-report/
 ---
-
-# Website Screenshot & Change Monitor: Full Page, Element, Diff
-
-Screenshots of many URLs in one run: full page or one element by CSS selector; PNG, JPEG, WebP or PDF; desktop, tablet, phone or several devices per run; locale and time zone; cookie banners hidden. Each page is compared with its previous capture: change in percent plus a red diff image.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/website-screenshot-change-monitor?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=website-screenshot-change-monitor" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Screenshots of many web pages in one run — full page or first screen, PNG, JPEG, WebP or PDF, as seen on a desktop, tablet or phone — and a pixel comparison of every page with its previous capture. Schedule it daily and you get, for each page, **how much of it changed** and a **diff image** with the changes marked in red.
 
@@ -57,16 +59,11 @@ Example input:
 }
 ```
 
-
 ## How to run it
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
-
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

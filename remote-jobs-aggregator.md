@@ -3,13 +3,11 @@ layout: default
 title: "Remote Jobs Aggregator: RemoteOK, WeWorkRemotely, Himalayas"
 description: "Remote jobs aggregator: fresh remote jobs from RemoteOK, We Work Remotely, Himalayas, Remotive, Jobicy, Arbeitnow and Working Nomads in one clean format. Keyword, country and date filters, cross-board duplicate removal, salaries, an only-new mode for job alerts. Export JSON, CSV or Excel."
 permalink: /remote-jobs-aggregator/
+store_url: https://apify.com/best_celerytop/remote-jobs-aggregator?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=remote-jobs-aggregator
+related:
+  - title: "Career Site Jobs Scraper: Workday, Greenhouse, Lever, Ashby"
+    url: /company-jobs-tracker/
 ---
-
-# Remote Jobs Aggregator: RemoteOK, WeWorkRemotely, Himalayas
-
-Remote jobs aggregator: fresh remote jobs from RemoteOK, We Work Remotely, Himalayas, Remotive, Jobicy, Arbeitnow and Working Nomads in one clean format. Keyword, country and date filters, cross-board duplicate removal, salaries, an only-new mode for job alerts. Export JSON, CSV or Excel.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/remote-jobs-aggregator?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=remote-jobs-aggregator" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Get fresh remote job postings from seven job boards and the Hacker News hiring thread in one run, in one consistent format. The Actor reads each board's own public job feed, merges the results, removes vacancies that appear on several boards, and can return only the jobs that are new since your last run.
 
@@ -88,7 +86,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -115,6 +113,3 @@ Yes, Remote OK publishes a public job feed, and so do the other six boards (We W
 **How do I set up remote job alerts?**
 Schedule the Actor daily on Apify, switch on `onlyNew`, and connect the dataset to Slack, email or a sheet through an integration or webhook.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

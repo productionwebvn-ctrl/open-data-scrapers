@@ -3,13 +3,15 @@ layout: default
 title: "Shopify & WooCommerce Products Scraper with Price Tracking"
 description: "Downloads the public product catalog of Shopify and WooCommerce stores: title, prices, sale price, stock, variants, images, tags, categories. Keyword and stock filters, one row per product or variant, and every price compared with the previous run so you see what changed."
 permalink: /shopify-woocommerce-products-scraper/
+store_url: https://apify.com/best_celerytop/shopify-woocommerce-products-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=shopify-woocommerce-products-scraper
+related:
+  - title: "Tiki.vn Scraper: Tiki Products, Prices & Reviews (Vietnam)"
+    url: /tiki-vn-products-reviews-scraper/
+  - title: "Website Screenshot & Change Monitor: Full Page, Element, Diff"
+    url: /website-screenshot-change-monitor/
+  - title: "Company Research Report by Domain: Jobs, Contacts, News, Apps"
+    url: /company-research-report/
 ---
-
-# Shopify & WooCommerce Products Scraper with Price Tracking
-
-Downloads the public product catalog of Shopify and WooCommerce stores: title, prices, sale price, stock, variants, images, tags, categories. Keyword and stock filters, one row per product or variant, and every price compared with the previous run so you see what changed.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/shopify-woocommerce-products-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=shopify-woocommerce-products-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Give it store URLs and it downloads the **whole public product catalog** of every Shopify and WooCommerce store in one run: titles, prices, sale prices, stock, variants (sizes, colours, SKUs), images, tags, categories, brands and plain-text descriptions. Run it again and every row tells you whether the **price changed since the last run**.
 
@@ -62,16 +64,11 @@ Example input:
 }
 ```
 
-
 ## How to run it
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
-
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

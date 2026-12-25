@@ -3,13 +3,13 @@ layout: default
 title: "App Store & Google Play Scraper: Reviews, Charts, Search"
 description: "Apple App Store and Google Play in one run: reviews (rating, title, text, version, developer replies, no reviewer names, only-new mode), app details, top free / paid / grossing charts by category and country, and search results with ranks. Give URLs, ids, package names or app names."
 permalink: /app-store-google-play-reviews-scraper/
+store_url: https://apify.com/best_celerytop/app-store-google-play-reviews-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=app-store-google-play-reviews-scraper
+related:
+  - title: "Company Research Report by Domain: Jobs, Contacts, News, Apps"
+    url: /company-research-report/
+  - title: "Shopify & WooCommerce Products Scraper with Price Tracking"
+    url: /shopify-woocommerce-products-scraper/
 ---
-
-# App Store & Google Play Scraper: Reviews, Charts, Search
-
-Apple App Store and Google Play in one run: reviews (rating, title, text, version, developer replies, no reviewer names, only-new mode), app details, top free / paid / grossing charts by category and country, and search results with ranks. Give URLs, ids, package names or app names.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/app-store-google-play-reviews-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=app-store-google-play-reviews-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Reviews from the **Apple App Store** and **Google Play** in one run. Give it app links, ids, package names or just app names, choose countries and filters, and get one clean row per review: stars, title, text, date, app version, helpful votes and the developer's reply. Reviewer names and avatars are never collected.
 
@@ -55,16 +55,11 @@ Example input:
 }
 ```
 
-
 ## How to run it
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
-
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

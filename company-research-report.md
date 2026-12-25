@@ -3,13 +3,23 @@ layout: default
 title: "Company Research Report by Domain: Jobs, Contacts, News, Apps"
 description: "One report per company website from open sources only: open jobs and hiring signals, contacts from the site, domain age and mail setup, news of the last 30 days, the company's apps with recent reviews, its Shopify or WooCommerce catalog, and a homepage screenshot. No LinkedIn, no people data."
 permalink: /company-research-report/
+store_url: https://apify.com/best_celerytop/company-research-report?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=company-research-report
+related:
+  - title: "Website Contact Finder & Email Extractor: Phones, Socials"
+    url: /website-contact-finder/
+  - title: "Career Site Jobs Scraper: Workday, Greenhouse, Lever, Ashby"
+    url: /company-jobs-tracker/
+  - title: "Domain Availability Checker, WHOIS & DNS: Age, Expiry, DKIM"
+    url: /domain-whois-dns-lookup/
+  - title: "Google News Monitor: Brand Alerts, Publisher Links & Text"
+    url: /google-news-keyword-monitor/
+  - title: "App Store & Google Play Scraper: Reviews, Charts, Search"
+    url: /app-store-google-play-reviews-scraper/
+  - title: "Shopify & WooCommerce Products Scraper with Price Tracking"
+    url: /shopify-woocommerce-products-scraper/
+  - title: "Website Screenshot & Change Monitor: Full Page, Element, Diff"
+    url: /website-screenshot-change-monitor/
 ---
-
-# Company Research Report by Domain: Jobs, Contacts, News, Apps
-
-One report per company website from open sources only: open jobs and hiring signals, contacts from the site, domain age and mail setup, news of the last 30 days, the company's apps with recent reviews, its Shopify or WooCommerce catalog, and a homepage screenshot. No LinkedIn, no people data.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/company-research-report?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=company-research-report" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Give it company websites and get **one research report per company**, assembled from open sources only:
 
@@ -24,7 +34,6 @@ Give it company websites and get **one research report per company**, assembled 
 | **Homepage** | A screenshot and the page title | the website |
 
 Every row also carries a ready **Markdown report** (`reportMarkdown`) you can paste into a document or feed to an AI, a link to the same report as a **standalone HTML page** (`reportHtmlUrl`, saved in the run's key-value store: open it, print it, attach it), and links to the underlying runs so you can drill into the full data.
-
 
 ## Input
 
@@ -50,16 +59,11 @@ Example input:
 }
 ```
 
-
 ## How to run it
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
-
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.
