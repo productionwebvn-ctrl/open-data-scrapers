@@ -5,6 +5,8 @@ baseurl: "/open-data-scrapers"
 theme: jekyll-theme-cayman
 # GoatCounter site code (the part before .goatcounter.com). Empty = no analytics script.
 goatcounter: "opendatascrapers"
+webmaster_verifications:
+  google: AaW6dTQHIKFsQFeUCZapZGH9i90rAFH7pwRr_h6Iwbw
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
