@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Open Data Scrapers: free Apify Actors for public data"
+title: "Free Apify Actors for public data"
 description: "26 ready-made scrapers and monitors for public data: company jobs, contacts, domains, news, app reviews, Shopify catalogs, clinical trials, grants, ORCID, Hugging Face, npm, extensions and more. Free to run on Apify."
 permalink: /
 ---
@@ -10,6 +10,8 @@ permalink: /
 26 ready-made tools on the [Apify](https://apify.com) platform that turn public websites and open APIs into clean tables: JSON, CSV or Excel, on demand or on a schedule. Every tool reads public data only, needs no login, no browser automation and no API keys, and runs from a form, from n8n, Make, Zapier or an AI agent.
 
 **All of them are free to run right now**: you pay only Apify platform usage of your own runs, usually a few cents.
+
+Browse all 26 in one place on the [Apify Store profile](https://apify.com/best_celerytop?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=home), or pick one below. Each page has the input, an example of the output and a one-click link to run it.
 
 ## Leads, companies and hiring
 
