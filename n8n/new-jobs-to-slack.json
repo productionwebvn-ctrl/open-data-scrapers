@@ -107,7 +107,7 @@
     },
     {
       "parameters": {
-        "content": "## Hiring alerts from career sites\nThe Actor reads jobs straight from each company's own career site (Greenhouse, Lever, Ashby, Workday, SAP SuccessFactors, Oracle HCM, Personio and more) and, with `onlyNew: true`, returns only jobs it has not seen before. State is kept between runs on Apify, so this workflow needs no database.\n\nEdit the `companies` list (names, career-page URLs or domains) and `keywords`. Replace Slack with Email, Telegram or Google Sheets if you prefer.\n\nFree to run at the moment. Docs: https://productionwebvn-ctrl.github.io/open-data-scrapers/company-jobs-tracker/?utm_source=n8n&utm_medium=template&utm_campaign=jobs",
+        "content": "## Hiring alerts from career sites\nThe Actor reads jobs straight from each company's own career site (Greenhouse, Lever, Ashby, Workday, SAP SuccessFactors, Oracle HCM, Personio and more) and, with `onlyNew: true`, returns only jobs it has not seen before. State is kept between runs on Apify, so this workflow needs no database. The very first run returns every job it sees (there is nothing to compare with yet): run it once manually before you activate the schedule, so Slack gets only the new ones afterwards.\n\nEdit the `companies` list (names, career-page URLs or domains) and `keywords`. Replace Slack with Email, Telegram or Google Sheets if you prefer.\n\nFree to run at the moment. Docs: https://productionwebvn-ctrl.github.io/open-data-scrapers/company-jobs-tracker/?utm_source=n8n&utm_medium=template&utm_campaign=jobs",
         "width": 680,
         "height": 250
       },

@@ -45,7 +45,7 @@
           "cachedResultUrl": "https://console.apify.com/actors/IKpa6V6HOnrpufWro/input"
         },
         "actorInputMode": "json",
-        "customBody": "{\n  \"websites\": \"={{ $json.websites }}\",\n  \"maxPagesPerWebsite\": 5,\n  \"verifyEmails\": true,\n  \"onlyWithContacts\": true\n}"
+        "customBody": "={{ JSON.stringify({ websites: $json.websites, maxPagesPerWebsite: 5, verifyEmails: true, onlyWithContacts: true }) }}"
       },
       "name": "Find contacts on each website",
       "type": "@apify/n8n-nodes-apify.apify",
@@ -98,7 +98,7 @@
           "cachedResultUrl": "https://console.apify.com/actors/zcmfq8klY5cLa0MkG/input"
         },
         "actorInputMode": "json",
-        "customBody": "{\n  \"emails\": \"={{ $json.data.map(r => r.email) }}\",\n  \"checkDns\": true,\n  \"removeDuplicates\": true\n}"
+        "customBody": "={{ JSON.stringify({ emails: $json.data.map(r => r.email), checkDns: true, removeDuplicates: true }) }}"
       },
       "name": "Validate the emails",
       "type": "@apify/n8n-nodes-apify.apify",
