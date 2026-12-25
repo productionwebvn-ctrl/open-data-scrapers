@@ -1,5 +1,5 @@
 title: Open Data Scrapers
-description: Free Apify Actors for public data: jobs, contacts, domains, news, apps, shops, science and developer ecosystems.
+description: "Free Apify Actors for public data: jobs, contacts, domains, news, apps, shops, science and developer ecosystems."
 url: "https://productionwebvn-ctrl.github.io"
 baseurl: "/open-data-scrapers"
 theme: jekyll-theme-cayman
