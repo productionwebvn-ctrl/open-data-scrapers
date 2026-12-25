@@ -3,13 +3,15 @@ layout: default
 title: "Website Contact Finder & Email Extractor: Phones, Socials"
 description: "Website email extractor and contact finder. Give it company websites, get one row per company: emails checked for a working mail server, validated phone numbers, LinkedIn, Facebook, Instagram and other social profiles, address and VAT ID. Free for now (platform usage only)."
 permalink: /website-contact-finder/
+store_url: https://apify.com/best_celerytop/website-contact-finder?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=website-contact-finder
+related:
+  - title: "Email Validator & Verifier: Syntax, MX, Disposable, Typo Check"
+    url: /email-validator-no-smtp/
+  - title: "Domain Availability Checker, WHOIS & DNS: Age, Expiry, DKIM"
+    url: /domain-whois-dns-lookup/
+  - title: "Company Research Report by Domain: Jobs, Contacts, News, Apps"
+    url: /company-research-report/
 ---
-
-# Website Contact Finder & Email Extractor: Phones, Socials
-
-Website email extractor and contact finder. Give it company websites, get one row per company: emails checked for a working mail server, validated phone numbers, LinkedIn, Facebook, Instagram and other social profiles, address and VAT ID. Free for now (platform usage only).
-
-<p><a class="btn" href="https://apify.com/best_celerytop/website-contact-finder?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=website-contact-finder" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Paste a list of company websites and get one clean row per company: email addresses checked for a working mail server, validated phone numbers, social profiles, postal address and VAT ID. The Actor reads the home page and the pages where businesses actually put their contact details (contact, imprint, about, and the terms or privacy page when nothing else has an address).
 
@@ -92,7 +94,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -118,6 +120,3 @@ It checks the syntax and that the domain has a working mail server. It never sen
 **Something is missing or wrong?**
 Open an issue on the Issues tab with the website address. Missed contacts on a specific site are the most useful reports.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

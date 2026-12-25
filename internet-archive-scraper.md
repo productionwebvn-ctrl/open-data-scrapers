@@ -3,13 +3,13 @@ layout: default
 title: "Internet Archive & Wayback Machine Scraper: Books, Snapshots"
 description: "Internet Archive and Wayback Machine scraper. Search archive.org for books, films, music, software and images with metadata and direct download links, or list Wayback Machine snapshots of any URL or domain through the CDX API with date filters. Public APIs, no login, no browser, no proxies."
 permalink: /internet-archive-scraper/
+store_url: https://apify.com/best_celerytop/internet-archive-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=internet-archive-scraper
+related:
+  - title: "ISBN Lookup & Book Scraper: Open Library Metadata, Covers"
+    url: /book-metadata-scraper/
+  - title: "Website Screenshot & Change Monitor: Full Page, Element, Diff"
+    url: /website-screenshot-change-monitor/
 ---
-
-# Internet Archive & Wayback Machine Scraper: Books, Snapshots
-
-Internet Archive and Wayback Machine scraper. Search archive.org for books, films, music, software and images with metadata and direct download links, or list Wayback Machine snapshots of any URL or domain through the CDX API with date filters. Public APIs, no login, no browser, no proxies.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/internet-archive-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=internet-archive-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Two tools in one Actor, both reading the Internet Archive's own public APIs:
 
@@ -63,11 +63,7 @@ No login, no browser, no proxies, no API key.
 
 ### Example: books as PDF and EPUB
 
-
-
 ### Example: history of one page
-
-
 
 ### Example: every archived page of a site
 
@@ -132,7 +128,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -162,6 +158,3 @@ Set `collection` to the collection name and leave `queries` empty.
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

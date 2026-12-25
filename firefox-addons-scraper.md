@@ -3,13 +3,13 @@ layout: default
 title: "Firefox Addons Scraper: Extension Users, Ratings, Permissions"
 description: "Firefox addons and extensions scraper for addons.mozilla.org (AMO). Search by keyword, category, tag, author or type. One row per add-on: daily users, weekly downloads, ratings, Recommended badge, latest version, permissions, license, XPI link, authors, optional reviews. Official AMO API, no key."
 permalink: /firefox-addons-scraper/
+store_url: https://apify.com/best_celerytop/firefox-addons-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=firefox-addons-scraper
+related:
+  - title: "Microsoft Edge Addons Scraper: Extension Installs & Ratings"
+    url: /edge-addons-scraper/
+  - title: "VSCode Extensions Scraper: Marketplace Installs & Ratings"
+    url: /vscode-extensions-scraper/
 ---
-
-# Firefox Addons Scraper: Extension Users, Ratings, Permissions
-
-Firefox addons and extensions scraper for addons.mozilla.org (AMO). Search by keyword, category, tag, author or type. One row per add-on: daily users, weekly downloads, ratings, Recommended badge, latest version, permissions, license, XPI link, authors, optional reviews. Official AMO API, no key.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/firefox-addons-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=firefox-addons-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Search [addons.mozilla.org](https://addons.mozilla.org) (AMO), the official catalogue of 100,000+ Firefox extensions and themes, by keyword, category, tag, author or type, or look up specific add-ons by link, and get one clean row per add-on: average daily users, weekly downloads, average and Bayesian rating, number of ratings and written reviews, Mozilla's Recommended badge, creation and update dates, latest version with its date, size, download link and hash, requested permissions, host and optional permissions, minimum Firefox version, Android compatibility, license, homepage, support links, payment and privacy-policy flags, authors with usernames and profile links. Switch on reviews to add the newest user reviews with score, text and developer reply.
 
@@ -112,7 +112,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -136,6 +136,3 @@ Yes, Mozilla runs a public AMO API. The Actor uses it, so no key, login or brows
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

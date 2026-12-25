@@ -3,13 +3,13 @@ layout: default
 title: "Grants.gov Scraper: Federal Grant Opportunities, Deadlines"
 description: "Grants.gov scraper for US federal grant opportunities. Search by keyword, agency, category, eligibility, ALN and status. One row per funding opportunity: deadline, award ceiling and floor, total funding, eligible applicants, contact email and phone, attachments. Closing-soon filter. Official API."
 permalink: /grants-gov-scraper/
+store_url: https://apify.com/best_celerytop/grants-gov-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=grants-gov-scraper
+related:
+  - title: "ClinicalTrials.gov Scraper: Clinical Trials, Sites & Contacts"
+    url: /clinical-trials-scraper/
+  - title: "ORCID Researchers Scraper: Academic Profiles & Affiliations"
+    url: /orcid-researchers-scraper/
 ---
-
-# Grants.gov Scraper: Federal Grant Opportunities, Deadlines
-
-Grants.gov scraper for US federal grant opportunities. Search by keyword, agency, category, eligibility, ALN and status. One row per funding opportunity: deadline, award ceiling and floor, total funding, eligible applicants, contact email and phone, attachments. Closing-soon filter. Official API.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/grants-gov-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=grants-gov-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Search [Grants.gov](https://www.grants.gov), the official listing of US federal funding opportunities from 26 agencies, and get every matching opportunity as one clean row: title, number, agency, status, posting and closing dates, award ceiling and floor, estimated total funding, expected number of awards, cost sharing, eligible applicant types, eligibility text, full description, Assistance Listing (ALN/CFDA) programs, the agency contact with email and phone, and every attachment with a direct download link.
 
@@ -116,7 +116,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -140,6 +140,3 @@ Schedule the Actor daily with `onlyNew` on and a short `postedWithinDays`; conne
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

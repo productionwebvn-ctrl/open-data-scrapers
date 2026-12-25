@@ -3,13 +3,15 @@ layout: default
 title: "Google News Monitor: Brand Alerts, Publisher Links & Text"
 description: "Monitors Google News for your keywords, brands, competitors and topics via its public RSS feeds. One row per article with the publisher's own link and, optionally, the full article text. Deduplicated across queries, only-new mode for scheduled alerts and webhooks. Any language and country."
 permalink: /google-news-keyword-monitor/
+store_url: https://apify.com/best_celerytop/google-news-keyword-monitor?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=google-news-keyword-monitor
+related:
+  - title: "Company Research Report by Domain: Jobs, Contacts, News, Apps"
+    url: /company-research-report/
+  - title: "Website Screenshot & Change Monitor: Full Page, Element, Diff"
+    url: /website-screenshot-change-monitor/
+  - title: "Dev.to Scraper: DevTo Articles, Authors, Reactions & Comments"
+    url: /devto-articles-scraper/
 ---
-
-# Google News Monitor: Brand Alerts, Publisher Links & Text
-
-Monitors Google News for your keywords, brands, competitors and topics via its public RSS feeds. One row per article with the publisher's own link and, optionally, the full article text. Deduplicated across queries, only-new mode for scheduled alerts and webhooks. Any language and country.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/google-news-keyword-monitor?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=google-news-keyword-monitor" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Monitors Google News for your keywords — a brand, a competitor, a product, a person, an industry term — and returns one row per article: title, publisher, publication date, the publisher's own link and, if you want, the full article text. It reads the **public Google News RSS feeds** (search feeds, topic headline feeds, and `site:` feeds for a single publication) in any language and country edition. Results are deduplicated across queries, and the **only-new mode** turns a schedule into an alert: every run returns just the articles that were not there before.
 
@@ -64,16 +66,11 @@ Example input:
 }
 ```
 
-
 ## How to run it
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
-
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

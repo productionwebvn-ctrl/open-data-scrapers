@@ -3,13 +3,15 @@ layout: default
 title: "Dev.to Scraper: DevTo Articles, Authors, Reactions & Comments"
 description: "Dev.to (devto) articles scraper. Collect Dev.to posts by tag, author, top or rising feed, or by URL. One row per article: title, tags, reactions, comments count, reading time, author with Twitter, GitHub and website, optional full text, comments and author profile. Official Forem API, no key."
 permalink: /devto-articles-scraper/
+store_url: https://apify.com/best_celerytop/devto-articles-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=devto-articles-scraper
+related:
+  - title: "npm & PyPI Scraper: Package Downloads, Stats & Dependencies"
+    url: /package-registry-scraper/
+  - title: "HuggingFace Scraper: Hugging Face Models, Datasets & Spaces"
+    url: /huggingface-hub-scraper/
+  - title: "Google News Monitor: Brand Alerts, Publisher Links & Text"
+    url: /google-news-keyword-monitor/
 ---
-
-# Dev.to Scraper: DevTo Articles, Authors, Reactions & Comments
-
-Dev.to (devto) articles scraper. Collect Dev.to posts by tag, author, top or rising feed, or by URL. One row per article: title, tags, reactions, comments count, reading time, author with Twitter, GitHub and website, optional full text, comments and author profile. Official Forem API, no key.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/devto-articles-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=devto-articles-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Collect articles from [Dev.to](https://dev.to), the developer community with over a million members, by tag, by author, from the top, rising, fresh or latest feed, or by direct link, and get one clean row per article: title, description, tags, reactions, number of comments, reading time, language, dates, cover image, AI-disclosure label, canonical URL, and the author with their Twitter, GitHub and website. Switch on the extras to add the full article text (Markdown and plain text), the comment thread, and the author's profile.
 
@@ -103,7 +105,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -127,6 +129,3 @@ Yes. Download the run's dataset as CSV, Excel or JSON, or pull it through the Ap
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

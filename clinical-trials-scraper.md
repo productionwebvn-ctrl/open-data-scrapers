@@ -3,13 +3,15 @@ layout: default
 title: "ClinicalTrials.gov Scraper: Clinical Trials, Sites & Contacts"
 description: "Clinical trials scraper for ClinicalTrials.gov. Search by condition, drug, sponsor, location, phase and status. One row per study: title, status, phase, sponsor, enrollment, dates, eligibility, outcomes, every study site with coordinates and recruitment contacts. Official API, no login, no proxies."
 permalink: /clinical-trials-scraper/
+store_url: https://apify.com/best_celerytop/clinical-trials-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=clinical-trials-scraper
+related:
+  - title: "Open Payments Scraper: Sunshine Act Pharma Payments to Doctors"
+    url: /cms-open-payments-scraper/
+  - title: "ORCID Researchers Scraper: Academic Profiles & Affiliations"
+    url: /orcid-researchers-scraper/
+  - title: "Grants.gov Scraper: Federal Grant Opportunities, Deadlines"
+    url: /grants-gov-scraper/
 ---
-
-# ClinicalTrials.gov Scraper: Clinical Trials, Sites & Contacts
-
-Clinical trials scraper for ClinicalTrials.gov. Search by condition, drug, sponsor, location, phase and status. One row per study: title, status, phase, sponsor, enrollment, dates, eligibility, outcomes, every study site with coordinates and recruitment contacts. Official API, no login, no proxies.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/clinical-trials-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=clinical-trials-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Search [ClinicalTrials.gov](https://clinicaltrials.gov), the world's largest registry of clinical studies (500,000+ trials in 200+ countries), and get one clean row per study: title, recruitment status, phase, sponsor, enrollment, start and completion dates, conditions, interventions, eligibility criteria, primary outcomes, every study site with coordinates, and the trial site contacts exactly as published on ClinicalTrials.gov.
 
@@ -122,7 +124,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -146,6 +148,3 @@ Set `statuses` to `RECRUITING`, put the city or country in `location`, and every
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

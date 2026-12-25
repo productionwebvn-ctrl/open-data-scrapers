@@ -3,13 +3,13 @@ layout: default
 title: "Artifact Hub Scraper: Helm Charts, Operators & K8s Packages"
 description: "ArtifactHub scraper. Search Artifact Hub, the CNCF catalogue of 20,000+ Helm charts, OLM operators, Kyverno, Gatekeeper and OPA policies, Falco rules, Tekton tasks. One row per package: stars, version, vulnerabilities by severity, license, maintainers, images, dependencies, publisher. No key."
 permalink: /artifact-hub-scraper/
+store_url: https://apify.com/best_celerytop/artifact-hub-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=artifact-hub-scraper
+related:
+  - title: "npm & PyPI Scraper: Package Downloads, Stats & Dependencies"
+    url: /package-registry-scraper/
+  - title: "HuggingFace Scraper: Hugging Face Models, Datasets & Spaces"
+    url: /huggingface-hub-scraper/
 ---
-
-# Artifact Hub Scraper: Helm Charts, Operators & K8s Packages
-
-ArtifactHub scraper. Search Artifact Hub, the CNCF catalogue of 20,000+ Helm charts, OLM operators, Kyverno, Gatekeeper and OPA policies, Falco rules, Tekton tasks. One row per package: stars, version, vulnerabilities by severity, license, maintainers, images, dependencies, publisher. No key.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/artifact-hub-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=artifact-hub-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Search [Artifact Hub](https://artifacthub.io), the CNCF catalogue of more than 20,000 Kubernetes packages, by keyword, kind, category, license, repository or publisher, or look up specific packages by link, and get one clean row per package: stars, latest version and app version, update date, vulnerabilities by severity from Artifact Hub's security scan, license, maintainers, keywords, links, source and home page, version history, chart type and Kubernetes version constraint, chart dependencies, container images, signatures, verified publisher, official and CNCF flags, deprecation, subscriptions and the number of organizations running it in production.
 
@@ -127,7 +127,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -151,6 +151,3 @@ Every row carries Artifact Hub's scan results: `securityCritical`, `securityHigh
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

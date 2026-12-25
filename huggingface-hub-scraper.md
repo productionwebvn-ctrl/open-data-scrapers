@@ -3,13 +3,13 @@ layout: default
 title: "HuggingFace Scraper: Hugging Face Models, Datasets & Spaces"
 description: "HuggingFace Hub scraper. Search Hugging Face models, datasets and Spaces by name, author, task, library, license, language and tags. One row per repository: downloads, likes, trending, license, base model, parameters, architecture, files, storage, inference status. Official Hub API, no key."
 permalink: /huggingface-hub-scraper/
+store_url: https://apify.com/best_celerytop/huggingface-hub-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=huggingface-hub-scraper
+related:
+  - title: "npm & PyPI Scraper: Package Downloads, Stats & Dependencies"
+    url: /package-registry-scraper/
+  - title: "Artifact Hub Scraper: Helm Charts, Operators & K8s Packages"
+    url: /artifact-hub-scraper/
 ---
-
-# HuggingFace Scraper: Hugging Face Models, Datasets & Spaces
-
-HuggingFace Hub scraper. Search Hugging Face models, datasets and Spaces by name, author, task, library, license, language and tags. One row per repository: downloads, likes, trending, license, base model, parameters, architecture, files, storage, inference status. Official Hub API, no key.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/huggingface-hub-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=huggingface-hub-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Search the [Hugging Face Hub](https://huggingface.co), the largest registry of open AI models (2M+), datasets and demo apps, and get every matching repository as one clean row: downloads in the last 30 days, likes, trending score, task, library, license, languages, base model, parameter count and precision, architecture, file list with sizes, storage used, inference status, how many Spaces use the model, and optionally the full README (model card).
 
@@ -105,7 +105,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -129,6 +129,3 @@ Download the run's dataset as CSV, Excel or JSON, or read it through the Apify A
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

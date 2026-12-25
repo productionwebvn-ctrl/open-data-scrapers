@@ -3,13 +3,13 @@ layout: default
 title: "Microsoft Edge Addons Scraper: Extension Installs & Ratings"
 description: "Edge addons and extensions scraper. Search the Microsoft Edge Add-ons store by keyword, category or type, or look up extensions by link. One row per add-on: active installs, rating, developer, version, update date, manifest permissions, languages, privacy disclosures, Featured badge. No key."
 permalink: /edge-addons-scraper/
+store_url: https://apify.com/best_celerytop/edge-addons-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=edge-addons-scraper
+related:
+  - title: "Firefox Addons Scraper: Extension Users, Ratings, Permissions"
+    url: /firefox-addons-scraper/
+  - title: "VSCode Extensions Scraper: Marketplace Installs & Ratings"
+    url: /vscode-extensions-scraper/
 ---
-
-# Microsoft Edge Addons Scraper: Extension Installs & Ratings
-
-Edge addons and extensions scraper. Search the Microsoft Edge Add-ons store by keyword, category or type, or look up extensions by link. One row per add-on: active installs, rating, developer, version, update date, manifest permissions, languages, privacy disclosures, Featured badge. No key.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/edge-addons-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=edge-addons-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Search the [Microsoft Edge Add-ons store](https://microsoftedge.microsoft.com/addons) by keyword, category or type, or look up specific extensions by link, and get one clean row per add-on: active installs, average rating and number of ratings, developer and publisher website, Featured badge, version and last update date, manifest version and the permissions the extension asks for (including host and optional permissions), supported languages, privacy disclosures and data-usage declarations, category, logo and store link. Themes are covered too.
 
@@ -97,7 +97,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -121,6 +121,3 @@ Every row lists `permissions`, `hostPermissions` and `optionalPermissions` from 
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

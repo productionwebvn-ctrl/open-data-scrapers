@@ -3,13 +3,13 @@ layout: default
 title: "Email Validator & Verifier: Syntax, MX, Disposable, Typo Check"
 description: "Bulk email validator and list cleaner without SMTP: syntax, domain and mail-server (MX) checks, 120,000+ disposable domains, role addresses, free providers, typo suggestions, a 0-100 score. Checks a pasted list or the dataset of another Actor. A fast, cheap first pass before paid verification."
 permalink: /email-validator-no-smtp/
+store_url: https://apify.com/best_celerytop/email-validator-no-smtp?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=email-validator-no-smtp
+related:
+  - title: "Website Contact Finder & Email Extractor: Phones, Socials"
+    url: /website-contact-finder/
+  - title: "Domain Availability Checker, WHOIS & DNS: Age, Expiry, DKIM"
+    url: /domain-whois-dns-lookup/
 ---
-
-# Email Validator & Verifier: Syntax, MX, Disposable, Typo Check
-
-Bulk email validator and list cleaner without SMTP: syntax, domain and mail-server (MX) checks, 120,000+ disposable domains, role addresses, free providers, typo suggestions, a 0-100 score. Checks a pasted list or the dataset of another Actor. A fast, cheap first pass before paid verification.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/email-validator-no-smtp?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=email-validator-no-smtp" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Clean an email list in seconds. The Actor checks every address for syntax errors, a domain that cannot receive mail, disposable providers, role addresses and common typos, and gives each one a clear verdict: `valid`, `risky`, `invalid` or `unknown`, plus a 0–100 deliverability score. Paste a list, or point it at the dataset of another Actor (a contact finder, a Google Maps scraper, a form export) and get the verdicts joined to the original rows.
 
@@ -43,8 +43,6 @@ No login, no browser, no proxies, no API keys.
 | `maxItems` | integer | Maximum number of addresses checked in one run. Default `10000`. |
 
 ### Example input
-
-
 
 From another Actor's dataset (here a contact finder that returns an `emails` array per website):
 
@@ -86,7 +84,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -113,6 +111,3 @@ A validator. It removes addresses that are certainly bad without contacting any 
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

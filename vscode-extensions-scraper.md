@@ -3,13 +3,15 @@ layout: default
 title: "VSCode Extensions Scraper: Marketplace Installs & Ratings"
 description: "VSCode extension scraper for the Visual Studio Marketplace. Search VS Code extensions by keyword, publisher, category or tag. One row per extension: installs, downloads, ratings, trending, latest version, platforms, dependencies, repository, publisher, VSIX link. Official gallery API, no key."
 permalink: /vscode-extensions-scraper/
+store_url: https://apify.com/best_celerytop/vscode-extensions-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=vscode-extensions-scraper
+related:
+  - title: "Firefox Addons Scraper: Extension Users, Ratings, Permissions"
+    url: /firefox-addons-scraper/
+  - title: "Microsoft Edge Addons Scraper: Extension Installs & Ratings"
+    url: /edge-addons-scraper/
+  - title: "Atlassian Marketplace Scraper: Jira & Confluence Apps"
+    url: /atlassian-marketplace-scraper/
 ---
-
-# VSCode Extensions Scraper: Marketplace Installs & Ratings
-
-VSCode extension scraper for the Visual Studio Marketplace. Search VS Code extensions by keyword, publisher, category or tag. One row per extension: installs, downloads, ratings, trending, latest version, platforms, dependencies, repository, publisher, VSIX link. Official gallery API, no key.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/vscode-extensions-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=vscode-extensions-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 The Actor uses the official Marketplace gallery API, the same one the VS Code extensions view calls. No login, no browser, no proxies, no API key.
 
@@ -103,7 +105,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -127,6 +129,3 @@ Every row has `vsixUrl`, the direct link to the latest VSIX package.
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

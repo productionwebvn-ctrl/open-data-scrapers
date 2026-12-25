@@ -3,13 +3,15 @@ layout: default
 title: "ORCID Researchers Scraper: Academic Profiles & Affiliations"
 description: "Find researchers in the ORCID registry of 20M+ scientists by name, institution, keyword, email domain, ROR id or DOI. One row per ORCID iD: current employer and role, employment and education history, works, fundings, keywords, websites, public emails, Scopus and ResearcherID ids. No API key."
 permalink: /orcid-researchers-scraper/
+store_url: https://apify.com/best_celerytop/orcid-researchers-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=orcid-researchers-scraper
+related:
+  - title: "ClinicalTrials.gov Scraper: Clinical Trials, Sites & Contacts"
+    url: /clinical-trials-scraper/
+  - title: "Grants.gov Scraper: Federal Grant Opportunities, Deadlines"
+    url: /grants-gov-scraper/
+  - title: "Open Payments Scraper: Sunshine Act Pharma Payments to Doctors"
+    url: /cms-open-payments-scraper/
 ---
-
-# ORCID Researchers Scraper: Academic Profiles & Affiliations
-
-Find researchers in the ORCID registry of 20M+ scientists by name, institution, keyword, email domain, ROR id or DOI. One row per ORCID iD: current employer and role, employment and education history, works, fundings, keywords, websites, public emails, Scopus and ResearcherID ids. No API key.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/orcid-researchers-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=orcid-researchers-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Find researchers in [ORCID](https://orcid.org), the registry of more than 20 million scientists and scholars, by name, institution, research keyword, public email domain, ROR id or the DOI of a work, or look up specific ORCID ids, and get one clean row per researcher: names and other names, current employer, role and department, full employment and education history with cities, countries and ROR or Ringgold ids, biography, keywords, websites, public email addresses, Scopus Author ID and ResearcherID, works (title, type, year, journal, DOI) with the total count, fundings with funder and grant number, counts of peer reviews, memberships, distinctions and services, country, record dates and verified-email flag.
 
@@ -111,7 +113,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -135,6 +137,3 @@ Only public emails are available. Use `emailDomain` or switch on `onlyWithPublic
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

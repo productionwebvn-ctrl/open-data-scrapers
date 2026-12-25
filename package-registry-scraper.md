@@ -3,13 +3,15 @@ layout: default
 title: "npm & PyPI Scraper: Package Downloads, Stats & Dependencies"
 description: "npm and PyPI package scraper. Look up npm or PyPI packages by name or search npm by keyword. One row per package: latest version, license, weekly and monthly download stats, dependencies, maintainers with emails, repository, deprecation, size, types, release dates. Official registry APIs, no key."
 permalink: /package-registry-scraper/
+store_url: https://apify.com/best_celerytop/package-registry-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=package-registry-scraper
+related:
+  - title: "HuggingFace Scraper: Hugging Face Models, Datasets & Spaces"
+    url: /huggingface-hub-scraper/
+  - title: "VSCode Extensions Scraper: Marketplace Installs & Ratings"
+    url: /vscode-extensions-scraper/
+  - title: "Artifact Hub Scraper: Helm Charts, Operators & K8s Packages"
+    url: /artifact-hub-scraper/
 ---
-
-# npm & PyPI Scraper: Package Downloads, Stats & Dependencies
-
-npm and PyPI package scraper. Look up npm or PyPI packages by name or search npm by keyword. One row per package: latest version, license, weekly and monthly download stats, dependencies, maintainers with emails, repository, deprecation, size, types, release dates. Official registry APIs, no key.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/package-registry-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=package-registry-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Look up packages on [npm](https://www.npmjs.com) (JavaScript, 3M+ packages) and [PyPI](https://pypi.org) (Python, 600K+ projects) by name, or search npm by keyword, and get one clean row per package: latest version, number of versions, license, homepage and repository, weekly and monthly downloads, dependencies with version ranges, maintainers with public emails, author, deprecation notice, unpacked size, TypeScript types, Python version requirement, release dates and quality scores.
 
@@ -98,7 +100,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -122,6 +124,3 @@ Yes. Choose the PyPI registry and list the packages; daily, weekly and monthly d
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.

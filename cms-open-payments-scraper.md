@@ -3,13 +3,13 @@ layout: default
 title: "Open Payments Scraper: Sunshine Act Pharma Payments to Doctors"
 description: "CMS Open Payments (Sunshine Act) scraper: payments from drug and device companies to US physicians, nurse practitioners and hospitals. Filter by doctor name, NPI, state, specialty, company, product or payment type, 2019-2025. One row per payment: recipient, payer, amount, date. Official API."
 permalink: /cms-open-payments-scraper/
+store_url: https://apify.com/best_celerytop/cms-open-payments-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=cms-open-payments-scraper
+related:
+  - title: "ClinicalTrials.gov Scraper: Clinical Trials, Sites & Contacts"
+    url: /clinical-trials-scraper/
+  - title: "ORCID Researchers Scraper: Academic Profiles & Affiliations"
+    url: /orcid-researchers-scraper/
 ---
-
-# Open Payments Scraper: Sunshine Act Pharma Payments to Doctors
-
-CMS Open Payments (Sunshine Act) scraper: payments from drug and device companies to US physicians, nurse practitioners and hospitals. Filter by doctor name, NPI, state, specialty, company, product or payment type, 2019-2025. One row per payment: recipient, payer, amount, date. Official API.
-
-<p><a class="btn" href="https://apify.com/best_celerytop/cms-open-payments-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=cms-open-payments-scraper" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Pull payment records from [CMS Open Payments](https://openpaymentsdata.cms.gov), the US federal database (Physician Payments Sunshine Act) of money and gifts that drug, biological and medical device companies give to physicians, nurse practitioners, physician assistants and teaching hospitals. Filter by recipient name, NPI, state, city, specialty, teaching hospital, paying company, product or nature of payment, for any program year from 2019 to 2025, and get one clean row per payment: recipient with specialty and address, paying company, amount, date, form and nature of payment, travel details, the drugs or devices the payment relates to, dispute status and the recipient's CMS profile link.
 
@@ -116,7 +116,7 @@ Example input:
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
 2. Fill in the form or paste a JSON input, run, and download the dataset as JSON, CSV or Excel.
-3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server.
+3. For regular runs use a Schedule in Apify, or call it from n8n (official Apify node), Make, Zapier, or from an AI agent through the Apify MCP server. Programmatic access uses your own Apify API token; the data sources themselves need no keys.
 
 The Actor is free at the moment: you pay only Apify platform usage of your own runs, usually a few cents.
 
@@ -140,6 +140,3 @@ Yes. The run's dataset downloads as Excel, CSV or JSON.
 **Can I use it from n8n or an AI agent?**
 Yes. Start it through the official Apify node for n8n, the Make or Zapier integration, or the Apify MCP server, and read the rows back from the dataset.
 
----
-
-Part of [Open Data Scrapers](../): 26 Apify Actors for public data. Independent tools; not affiliated with the data sources. Data belongs to its owners; use it in line with the source's terms and your local laws.
