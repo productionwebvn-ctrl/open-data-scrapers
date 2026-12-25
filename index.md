@@ -46,6 +46,10 @@ store_label: "Browse all 26 on Apify"
   </div>
 </div>
 
+## Use them from AI agents
+
+Claude, Cursor and other MCP clients can call any of these Actors as tools through the Apify MCP server. [Ready-made configs for one tool or all 26 →](mcp/)
+
 ## Ready-made automations
 
 Three n8n workflows you can import as they are (Workflow menu → Import from file). Each uses the official Apify node and one or two of the tools above:
