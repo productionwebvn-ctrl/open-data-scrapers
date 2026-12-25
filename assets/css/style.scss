@@ -35,4 +35,5 @@
 .main-content pre { white-space: pre-wrap; word-break: break-word; }
 .main-content h1 { display: none; }
 .related ul { columns: 2; column-gap: 2rem; }
+.mcp pre { font-size: 0.8rem; }
 @media screen and (max-width: 42em) { .related ul { columns: 1; } }
