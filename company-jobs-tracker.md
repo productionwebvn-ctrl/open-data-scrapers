@@ -9,6 +9,11 @@ related:
     url: /remote-jobs-aggregator/
   - title: "Company Research Report by Domain: Jobs, Contacts, News, Apps"
     url: /company-research-report/
+shot: /assets/img/shots/company-jobs-tracker.png
+shot_caption: "Output of the scheduled run on 25 December 2026 against Stripe's Greenhouse board, capped at 5 rows."
+n8n:
+  file: /n8n/new-jobs-to-slack.json
+  text: "Every 12 hours, new jobs at the companies you watch are posted to a Slack channel. Nothing else to maintain: the Actor remembers what it has already seen."
 ---
 
 Get every open job at the companies you care about, live from their career pages. Give the Actor company websites, career page URLs or plain names; it finds each company's applicant tracking system (ATS), reads it through that system's own public job-board API or public career site, and returns all openings in one consistent format. That includes the enterprise systems most job scrapers skip: Workday and SAP SuccessFactors. An only-new mode turns it into a monitor for fresh postings and hiring signals.

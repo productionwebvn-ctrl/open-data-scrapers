@@ -9,6 +9,11 @@ related:
     url: /website-contact-finder/
   - title: "Domain Availability Checker, WHOIS & DNS: Age, Expiry, DKIM"
     url: /domain-whois-dns-lookup/
+shot: /assets/img/shots/email-validator-no-smtp.png
+shot_caption: "Output of the example task: a valid address, a role address and a disposable one, each with the reason, mail server and a 0-100 score."
+n8n:
+  file: /n8n/contacts-to-verified-emails.json
+  text: "Company websites in, verified emails out: the Website Contact Finder collects the addresses and this Actor scores them."
 ---
 
 Clean an email list in seconds. The Actor checks every address for syntax errors, a domain that cannot receive mail, disposable providers, role addresses and common typos, and gives each one a clear verdict: `valid`, `risky`, `invalid` or `unknown`, plus a 0–100 deliverability score. Paste a list, or point it at the dataset of another Actor (a contact finder, a Google Maps scraper, a form export) and get the verdicts joined to the original rows.

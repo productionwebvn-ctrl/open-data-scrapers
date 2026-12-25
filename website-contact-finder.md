@@ -11,6 +11,11 @@ related:
     url: /domain-whois-dns-lookup/
   - title: "Company Research Report by Domain: Jobs, Contacts, News, Apps"
     url: /company-research-report/
+shot: /assets/img/shots/website-contact-finder.png
+shot_caption: "Output of a real run on 4 company websites: one row per site with the primary email checked for a working mail server, address, VAT ID, social profiles and detected technologies."
+n8n:
+  file: /n8n/contacts-to-verified-emails.json
+  text: "Company websites in, verified emails out: this Actor finds the contacts, the Email Validator scores every address, a filter keeps the good ones."
 ---
 
 Paste a list of company websites and get one clean row per company: email addresses checked for a working mail server, validated phone numbers, social profiles, postal address and VAT ID. The Actor reads the home page and the pages where businesses actually put their contact details (contact, imprint, about, and the terms or privacy page when nothing else has an address).

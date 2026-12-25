@@ -11,6 +11,8 @@ related:
     url: /website-screenshot-change-monitor/
   - title: "Dev.to Scraper: DevTo Articles, Authors, Reactions & Comments"
     url: /devto-articles-scraper/
+shot: /assets/img/shots/google-news-keyword-monitor.png
+shot_caption: "Output of a scheduled run for the query 'Apify': every row carries the publisher's own URL, not a Google redirect."
 ---
 
 Monitors Google News for your keywords — a brand, a competitor, a product, a person, an industry term — and returns one row per article: title, publisher, publication date, the publisher's own link and, if you want, the full article text. It reads the **public Google News RSS feeds** (search feeds, topic headline feeds, and `site:` feeds for a single publication) in any language and country edition. Results are deduplicated across queries, and the **only-new mode** turns a schedule into an alert: every run returns just the articles that were not there before.

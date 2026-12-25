@@ -18,33 +18,41 @@ store_label: "Browse all 26 on Apify"
     <img src="{{ '/assets/img/icons/website-contact-finder.png' | relative_url }}" alt="" width="48" height="48" loading="lazy">
     <h3><a href="{{ '/website-contact-finder/' | relative_url }}">Website Contact Finder &amp; Email Extractor</a></h3>
     <p>Company emails, phones and social profiles from any list of websites, with the mail server checked.</p>
-    <p class="card-actions"><a class="btn-store" href="https://apify.com/best_celerytop/website-contact-finder?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=website-contact-finder" rel="noopener">Run it free</a> <a class="more" href="{{ '/website-contact-finder/' | relative_url }}">Details</a></p>
+    <p class="card-actions"><a class="btn-store" href="https://apify.com/best_celerytop/website-contact-finder?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=website-contact-finder" rel="noopener" data-goatcounter-click="apify-card-website-contact-finder" data-goatcounter-title="Home card: Atlassian Marketplace Scraper: Jira & Confluence Apps">Run it free</a> <a class="more" href="{{ '/website-contact-finder/' | relative_url }}">Details</a></p>
   </div>
   <div class="card">
     <img src="{{ '/assets/img/icons/company-jobs-tracker.png' | relative_url }}" alt="" width="48" height="48" loading="lazy">
     <h3><a href="{{ '/company-jobs-tracker/' | relative_url }}">Career Site Jobs Scraper</a></h3>
     <p>Open jobs straight from career pages on Workday, Greenhouse, Lever, SAP and 9 more systems. Alerts on new ones.</p>
-    <p class="card-actions"><a class="btn-store" href="https://apify.com/best_celerytop/company-jobs-tracker?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=company-jobs-tracker" rel="noopener">Run it free</a> <a class="more" href="{{ '/company-jobs-tracker/' | relative_url }}">Details</a></p>
+    <p class="card-actions"><a class="btn-store" href="https://apify.com/best_celerytop/company-jobs-tracker?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=company-jobs-tracker" rel="noopener" data-goatcounter-click="apify-card-company-jobs-tracker" data-goatcounter-title="Home card: Atlassian Marketplace Scraper: Jira & Confluence Apps">Run it free</a> <a class="more" href="{{ '/company-jobs-tracker/' | relative_url }}">Details</a></p>
   </div>
   <div class="card">
     <img src="{{ '/assets/img/icons/email-validator-no-smtp.png' | relative_url }}" alt="" width="48" height="48" loading="lazy">
     <h3><a href="{{ '/email-validator-no-smtp/' | relative_url }}">Email Validator &amp; Verifier</a></h3>
     <p>Clean an email list in minutes: syntax, MX, disposable and role addresses, typo fixes, a 0-100 score.</p>
-    <p class="card-actions"><a class="btn-store" href="https://apify.com/best_celerytop/email-validator-no-smtp?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=email-validator-no-smtp" rel="noopener">Run it free</a> <a class="more" href="{{ '/email-validator-no-smtp/' | relative_url }}">Details</a></p>
+    <p class="card-actions"><a class="btn-store" href="https://apify.com/best_celerytop/email-validator-no-smtp?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=email-validator-no-smtp" rel="noopener" data-goatcounter-click="apify-card-email-validator-no-smtp" data-goatcounter-title="Home card: Atlassian Marketplace Scraper: Jira & Confluence Apps">Run it free</a> <a class="more" href="{{ '/email-validator-no-smtp/' | relative_url }}">Details</a></p>
   </div>
   <div class="card">
     <img src="{{ '/assets/img/icons/google-news-keyword-monitor.png' | relative_url }}" alt="" width="48" height="48" loading="lazy">
     <h3><a href="{{ '/google-news-keyword-monitor/' | relative_url }}">Google News Monitor</a></h3>
     <p>Brand and competitor mentions from Google News with the publisher link and, on request, the article text.</p>
-    <p class="card-actions"><a class="btn-store" href="https://apify.com/best_celerytop/google-news-keyword-monitor?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=google-news-keyword-monitor" rel="noopener">Run it free</a> <a class="more" href="{{ '/google-news-keyword-monitor/' | relative_url }}">Details</a></p>
+    <p class="card-actions"><a class="btn-store" href="https://apify.com/best_celerytop/google-news-keyword-monitor?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=google-news-keyword-monitor" rel="noopener" data-goatcounter-click="apify-card-google-news-keyword-monitor" data-goatcounter-title="Home card: Atlassian Marketplace Scraper: Jira & Confluence Apps">Run it free</a> <a class="more" href="{{ '/google-news-keyword-monitor/' | relative_url }}">Details</a></p>
   </div>
   <div class="card">
     <img src="{{ '/assets/img/icons/company-research-report.png' | relative_url }}" alt="" width="48" height="48" loading="lazy">
     <h3><a href="{{ '/company-research-report/' | relative_url }}">Company Research Report by Domain</a></h3>
     <p>One domain in, one report out: hiring, contacts, domain age, news, apps, shop and a screenshot. Markdown and HTML.</p>
-    <p class="card-actions"><a class="btn-store" href="https://apify.com/best_celerytop/company-research-report?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=company-research-report" rel="noopener">Run it free</a> <a class="more" href="{{ '/company-research-report/' | relative_url }}">Details</a></p>
+    <p class="card-actions"><a class="btn-store" href="https://apify.com/best_celerytop/company-research-report?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=company-research-report" rel="noopener" data-goatcounter-click="apify-card-company-research-report" data-goatcounter-title="Home card: Atlassian Marketplace Scraper: Jira & Confluence Apps">Run it free</a> <a class="more" href="{{ '/company-research-report/' | relative_url }}">Details</a></p>
   </div>
 </div>
+
+## Ready-made automations
+
+Three n8n workflows you can import as they are (Workflow menu → Import from file). Each uses the official Apify node and one or two of the tools above:
+
+- [Company websites → contacts → verified emails](n8n/contacts-to-verified-emails.json): Website Contact Finder + Email Validator, output filtered by score.
+- [New jobs at target companies → Slack](n8n/new-jobs-to-slack.json): Career Site Jobs Scraper with only-new mode, every 12 hours.
+- [New Grants.gov opportunities → Google Sheets](n8n/grants-to-google-sheets.json): weekly, keyed by opportunity number.
 
 ## All 26 tools by category
 

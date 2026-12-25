@@ -9,6 +9,9 @@ related:
     url: /clinical-trials-scraper/
   - title: "ORCID Researchers Scraper: Academic Profiles & Affiliations"
     url: /orcid-researchers-scraper/
+n8n:
+  file: /n8n/grants-to-google-sheets.json
+  text: "Every Monday, new Grants.gov opportunities for your keywords are appended to a Google Sheet."
 ---
 
 Search [Grants.gov](https://www.grants.gov), the official listing of US federal funding opportunities from 26 agencies, and get every matching opportunity as one clean row: title, number, agency, status, posting and closing dates, award ceiling and floor, estimated total funding, expected number of awards, cost sharing, eligible applicant types, eligibility text, full description, Assistance Listing (ALN/CFDA) programs, the agency contact with email and phone, and every attachment with a direct download link.

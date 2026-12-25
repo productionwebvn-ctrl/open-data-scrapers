@@ -3,6 +3,8 @@ description: "Free Apify Actors for public data: jobs, contacts, domains, news, 
 url: "https://productionwebvn-ctrl.github.io"
 baseurl: "/open-data-scrapers"
 theme: jekyll-theme-cayman
+# GoatCounter site code (the part before .goatcounter.com). Empty = no analytics script.
+goatcounter: ""
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag

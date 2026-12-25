@@ -19,6 +19,8 @@ related:
     url: /shopify-woocommerce-products-scraper/
   - title: "Website Screenshot & Change Monitor: Full Page, Element, Diff"
     url: /website-screenshot-change-monitor/
+shot: /assets/img/shots/company-research-report.jpg
+shot_caption: "The HTML report the Actor saved for ramp.com on 25 December 2026: at-a-glance numbers, hiring by department and location, contacts, domain, news and apps."
 ---
 
 Give it company websites and get **one research report per company**, assembled from open sources only:
