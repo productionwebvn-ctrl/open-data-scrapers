@@ -1,0 +1,196 @@
+{
+  "name": "New jobs on company career sites → Slack alerts (Apify, only new postings)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "apify:runActorNew",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "actor_search_type": "store",
+        "runSync": true,
+        "actorId": "k9l9UmEw5chRThEqU",
+        "inputBodyk9l9UmEw5chRThEqU": "{\n  \"companies\": [\n    \"stripe\",\n    \"https://boards.greenhouse.io/vercel\",\n    \"https://jobs.lever.co/plaid\"\n  ],\n  \"keywords\": [\n    \"engineer\",\n    \"data\"\n  ],\n  \"onlyNew\": true,\n  \"maxItems\": 200,\n  \"descriptionFormat\": \"text\"\n}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Read new jobs (Apify)"
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "Apify connection",
+              "data": {
+                "scoped": "true",
+                "connection": "apify"
+              }
+            }
+          },
+          "expect": {
+            "actor_search_type": {
+              "label": "Apify Store Actors"
+            },
+            "runSync": {
+              "mode": "chose"
+            },
+            "actorId": {
+              "mode": "chose",
+              "label": "Career Site Jobs Scraper: Workday, Greenhouse, Lever, Ashby (best_celerytop/company-jobs-tracker)"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:apify2,apify",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "apify:fetchDatasetItems",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "datasetId": "{{1.defaultDatasetId}}",
+        "type": "clean",
+        "format": "json",
+        "limit": "200"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "One bundle per new job"
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "Apify connection",
+              "data": {
+                "scoped": "true",
+                "connection": "apify"
+              }
+            }
+          },
+          "expect": {
+            "type": {
+              "mode": "chose",
+              "label": "Clean"
+            },
+            "format": {
+              "mode": "chose",
+              "label": "JSON"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:apify2,apify",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "module": "slack:CreateMessage",
+      "version": 4,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "filter": {
+        "name": "Keep real job rows",
+        "conditions": [
+          [
+            {
+              "a": "{{2.title}}",
+              "o": "exist"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "channelType": "public",
+        "channelWType": "list",
+        "channel": "REPLACE_WITH_YOUR_CHANNEL_ID",
+        "text": "*{{2.company}}* is hiring: <{{2.url}}|{{2.title}}>\n{{ifempty(2.location; \"location n/a\")}} · {{2.atsName}} · posted {{substring(2.postedAt; 0; 10)}}",
+        "mrkdwn": true,
+        "parse": false,
+        "link_names": false,
+        "unfurl_links": false,
+        "unfurl_media": false,
+        "reply_broadcast": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Post to Slack"
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "Slack connection",
+              "data": {
+                "scoped": "true",
+                "connection": "slack2"
+              }
+            }
+          },
+          "expect": {
+            "channelType": {
+              "mode": "chose",
+              "label": "Public channel"
+            },
+            "channelWType": {
+              "mode": "chose",
+              "label": "Select from the list"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:slack2,slack",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  },
+  "scheduling": {
+    "type": "indefinitely",
+    "interval": 43200
+  }
+}

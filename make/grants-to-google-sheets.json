@@ -1,0 +1,202 @@
+{
+  "name": "Weekly Grants.gov watch: new funding opportunities → Google Sheets (Apify)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "apify:runActorNew",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "actor_search_type": "store",
+        "runSync": true,
+        "actorId": "6LPOaXwlmxtMCU0Pm",
+        "inputBody6LPOaXwlmxtMCU0Pm": "{\n  \"keywords\": [\n    \"climate\",\n    \"water\",\n    \"rural health\"\n  ],\n  \"statuses\": [\n    \"posted\",\n    \"forecasted\"\n  ],\n  \"onlyNew\": true,\n  \"includeDetails\": true,\n  \"maxItems\": 200\n}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Read new grants (Apify)"
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "Apify connection",
+              "data": {
+                "scoped": "true",
+                "connection": "apify"
+              }
+            }
+          },
+          "expect": {
+            "actor_search_type": {
+              "label": "Apify Store Actors"
+            },
+            "runSync": {
+              "mode": "chose"
+            },
+            "actorId": {
+              "mode": "chose",
+              "label": "Grants.gov Scraper: Federal Grant Opportunities, Deadlines (best_celerytop/grants-gov-scraper)"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:apify2,apify",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "apify:fetchDatasetItems",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "datasetId": "{{1.defaultDatasetId}}",
+        "type": "clean",
+        "format": "json",
+        "limit": "500"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "One bundle per grant"
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "Apify connection",
+              "data": {
+                "scoped": "true",
+                "connection": "apify"
+              }
+            }
+          },
+          "expect": {
+            "type": {
+              "mode": "chose",
+              "label": "Clean"
+            },
+            "format": {
+              "mode": "chose",
+              "label": "JSON"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:apify2,apify",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "spreadsheetId": "REPLACE_WITH_YOUR_SPREADSHEET_ID",
+        "sheetId": "Grants",
+        "includesHeaders": true,
+        "insertUnformatted": false,
+        "valueInputOption": "USER_ENTERED",
+        "insertDataOption": "INSERT_ROWS",
+        "values": {
+          "0": "{{2.opportunityNumber}}",
+          "1": "{{2.title}}",
+          "2": "{{2.agency}}",
+          "3": "{{2.status}}",
+          "4": "{{2.openDate}}",
+          "5": "{{2.closeDate}}",
+          "6": "{{2.awardCeiling}}",
+          "7": "{{2.url}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Append to Google Sheet (tab Grants)"
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "Google Sheets connection",
+              "data": {
+                "scoped": "true",
+                "connection": "google"
+              }
+            }
+          },
+          "expect": {
+            "mode": {
+              "label": "Select from Drive"
+            },
+            "insertUnformatted": {
+              "mode": "chose"
+            },
+            "valueInputOption": {
+              "mode": "chose",
+              "label": "User entered"
+            },
+            "insertDataOption": {
+              "mode": "chose",
+              "label": "Insert rows"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  },
+  "scheduling": {
+    "type": "weekly",
+    "time": "08:00",
+    "days": [
+      1
+    ]
+  }
+}

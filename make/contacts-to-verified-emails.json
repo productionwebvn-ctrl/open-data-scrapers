@@ -1,0 +1,262 @@
+{
+  "name": "Find company contacts on websites and verify the emails (two free Apify Actors)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "apify:runActorNew",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "actor_search_type": "store",
+        "runSync": true,
+        "actorId": "IKpa6V6HOnrpufWro",
+        "inputBodyIKpa6V6HOnrpufWro": "{\n  \"websites\": [\n    \"https://www.shopify.com\",\n    \"https://www.notion.so\",\n    \"https://www.basecamp.com\"\n  ],\n  \"maxPagesPerWebsite\": 5,\n  \"verifyEmails\": true,\n  \"onlyWithContacts\": true\n}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Find contacts on each website (Apify)"
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "Apify connection",
+              "data": {
+                "scoped": "true",
+                "connection": "apify"
+              }
+            }
+          },
+          "expect": {
+            "actor_search_type": {
+              "label": "Apify Store Actors"
+            },
+            "runSync": {
+              "mode": "chose"
+            },
+            "actorId": {
+              "mode": "chose",
+              "label": "Website Contact Finder & Email Extractor: Phones, Socials (best_celerytop/website-contact-finder)"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:apify2,apify",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "apify:runActorNew",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "actor_search_type": "store",
+        "runSync": true,
+        "actorId": "zcmfq8klY5cLa0MkG",
+        "inputBodyzcmfq8klY5cLa0MkG": "{\n  \"inputDataset\": \"{{1.defaultDatasetId}}\",\n  \"emailField\": \"emails\",\n  \"keepSourceFields\": true,\n  \"checkDns\": true,\n  \"removeDuplicates\": true\n}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Validate every email of that dataset (Apify)"
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "Apify connection",
+              "data": {
+                "scoped": "true",
+                "connection": "apify"
+              }
+            }
+          },
+          "expect": {
+            "actor_search_type": {
+              "label": "Apify Store Actors"
+            },
+            "runSync": {
+              "mode": "chose"
+            },
+            "actorId": {
+              "mode": "chose",
+              "label": "Email Validator & Verifier: Syntax, MX, Disposable, Typo Check (best_celerytop/email-validator-no-smtp)"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:apify2,apify",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "module": "apify:fetchDatasetItems",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "datasetId": "{{2.defaultDatasetId}}",
+        "type": "clean",
+        "format": "json",
+        "limit": "1000"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "One bundle per checked email"
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "Apify connection",
+              "data": {
+                "scoped": "true",
+                "connection": "apify"
+              }
+            }
+          },
+          "expect": {
+            "type": {
+              "mode": "chose",
+              "label": "Clean"
+            },
+            "format": {
+              "mode": "chose",
+              "label": "JSON"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:apify2,apify",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "spreadsheetId": "REPLACE_WITH_YOUR_SPREADSHEET_ID",
+        "sheetId": "Emails",
+        "includesHeaders": true,
+        "insertUnformatted": false,
+        "valueInputOption": "USER_ENTERED",
+        "insertDataOption": "INSERT_ROWS",
+        "values": {
+          "0": "{{3.email}}",
+          "1": "{{3.status}}",
+          "2": "{{3.score}}",
+          "3": "{{3.risk}}",
+          "4": "{{3.reason}}",
+          "5": "{{3.source.website}}",
+          "6": "{{3.source.companyName}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0,
+          "name": "Append verified emails (tab Emails)"
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "label": "Google Sheets connection",
+              "data": {
+                "scoped": "true",
+                "connection": "google"
+              }
+            }
+          },
+          "expect": {
+            "mode": {
+              "label": "Select from Drive"
+            },
+            "insertUnformatted": {
+              "mode": "chose"
+            },
+            "valueInputOption": {
+              "mode": "chose",
+              "label": "User entered"
+            },
+            "insertDataOption": {
+              "mode": "chose",
+              "label": "Insert rows"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "filter": {
+        "name": "Keep score ≥ 70",
+        "conditions": [
+          [
+            {
+              "a": "{{3.score}}",
+              "o": "number:greaterorequal",
+              "b": "70"
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  },
+  "scheduling": {
+    "type": "indefinitely",
+    "interval": 86400
+  }
+}
