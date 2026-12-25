@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+    <meta charset="UTF-8">
+{% seo %}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#157878">
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/img/favicon.png' | relative_url }}">
+    <link rel="apple-touch-icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap" as="style" type="text/css" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+  </head>
+  <body>
+    <a id="skip-to-content" href="#content">Skip to the content.</a>
+    <header class="page-header" role="banner">
+      <nav class="site-nav">
+        <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/favicon.png' | relative_url }}" alt="" width="22" height="22"> Open Data Scrapers</a>
+        <a href="{{ '/#all-26-tools-by-category' | relative_url }}">All 26 tools</a>
+        <a href="https://apify.com/best_celerytop?utm_source=open-data-scrapers&amp;utm_medium=github-pages&amp;utm_campaign=nav" rel="noopener">Apify Store</a>
+        <a href="{{ site.github.repository_url }}" rel="noopener">GitHub</a>
+      </nav>
+      <h1 class="project-name">{{ page.title | default: site.title }}</h1>
+      {% if page.description %}<p class="project-tagline">{{ page.description }}</p>{% endif %}
+      {% if page.store_url %}<a href="{{ page.store_url }}" class="btn btn-primary" rel="noopener">{{ page.store_label | default: "Run it free on Apify" }}</a>{% endif %}
+    </header>
+    <main id="content" class="main-content" role="main">
+      {{ content }}
+      {% if page.related %}
+      <section class="related">
+        <h2 id="works-well-with">Works well with</h2>
+        <ul>
+        {% for r in page.related %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>
+        {% endfor %}</ul>
+      </section>
+      {% endif %}
+      {% if page.store_url and page.url != "/" %}
+      <p class="bottom-cta"><a class="btn-store" href="{{ page.store_url }}" rel="noopener">Run it free on Apify</a> <a class="more" href="{{ '/' | relative_url }}">All 26 tools</a></p>
+      {% endif %}
+      <footer class="site-footer">
+        <span class="site-footer-owner"><a href="{{ '/' | relative_url }}">Open Data Scrapers</a>: 26 Apify Actors for public data by <a href="https://apify.com/best_celerytop?utm_source=open-data-scrapers&amp;utm_medium=github-pages&amp;utm_campaign=footer" rel="noopener">best_celerytop</a>. Independent tools, not affiliated with the data sources. Data belongs to its owners; use it in line with each source's terms and your local laws.</span>
+        <span class="site-footer-credits">Source on <a href="{{ site.github.repository_url }}">GitHub</a>.</span>
+      </footer>
+    </main>
+  </body>
+</html>
