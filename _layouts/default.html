@@ -10,6 +10,31 @@
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap" as="style" type="text/css" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    {% if page.dataset %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Dataset",
+      "name": {{ page.dataset.name | jsonify }},
+      "description": {{ page.dataset.description | jsonify }},
+      "url": "{{ page.url | absolute_url }}",
+      "sameAs": "{{ page.url | absolute_url }}",
+      "identifier": "{{ page.url | absolute_url }}",
+      "keywords": {{ page.dataset.keywords | jsonify }},
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "dateModified": "{{ page.dataset.collected_at }}",
+      "datePublished": "{{ page.dataset.collected_at }}",
+      "creator": { "@type": "Organization", "name": "Open Data Scrapers", "url": "{{ '/' | absolute_url }}" },
+      "publisher": { "@type": "Organization", "name": "Open Data Scrapers", "url": "{{ '/' | absolute_url }}" },
+      "isBasedOn": "{{ page.dataset.source_url }}",
+      "variableMeasured": {{ page.dataset.column_names | jsonify }},
+      "distribution": [
+        { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "{{ page.url | absolute_url }}data.csv" }
+      ]
+    }
+    </script>
+    {% endif %}
     {% if site.goatcounter and site.goatcounter != "" %}<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>{% endif %}
   </head>
   <body>
