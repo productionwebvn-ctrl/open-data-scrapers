@@ -1,0 +1,165 @@
+{
+  "name": "New jobs at target companies → Slack alert (Apify Career Site Jobs Scraper)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 12
+            }
+          ]
+        }
+      },
+      "name": "Every 12 hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "Actors",
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "k9l9UmEw5chRThEqU",
+          "mode": "list",
+          "cachedResultName": "Career Site Jobs Scraper: Workday, Greenhouse, Lever, Ashby",
+          "cachedResultUrl": "https://console.apify.com/actors/k9l9UmEw5chRThEqU/input"
+        },
+        "actorInputMode": "json",
+        "customBody": "{\n  \"companies\": [\n    \"stripe\",\n    \"https://boards.greenhouse.io/vercel\",\n    \"https://jobs.lever.co/plaid\"\n  ],\n  \"keywords\": [\n    \"engineer\",\n    \"data\"\n  ],\n  \"onlyNew\": true,\n  \"maxItems\": 200,\n  \"descriptionFormat\": \"text\"\n}"
+      },
+      "name": "New jobs since last run",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "credentials": {
+        "apifyApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Any new job?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#hiring-signals",
+          "mode": "name"
+        },
+        "text": "=*{{ $json.company }}* is hiring: <{{ $json.url }}|{{ $json.title }}>\n{{ $json.location || 'location n/a' }} · {{ $json.atsName }} · posted {{ ($json.postedAt || '').slice(0,10) }}",
+        "otherOptions": {}
+      },
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        720,
+        300
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Hiring alerts from career sites\nThe Actor reads jobs straight from each company's own career site (Greenhouse, Lever, Ashby, Workday, SAP SuccessFactors, Oracle HCM, Personio and more) and, with `onlyNew: true`, returns only jobs it has not seen before. State is kept between runs on Apify, so this workflow needs no database.\n\nEdit the `companies` list (names, career-page URLs or domains) and `keywords`. Replace Slack with Email, Telegram or Google Sheets if you prefer.\n\nFree to run at the moment. Docs: https://productionwebvn-ctrl.github.io/open-data-scrapers/company-jobs-tracker/?utm_source=n8n&utm_medium=template&utm_campaign=jobs",
+        "width": 680,
+        "height": 250
+      },
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every 12 hours": {
+      "main": [
+        [
+          {
+            "node": "New jobs since last run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New jobs since last run": {
+      "main": [
+        [
+          {
+            "node": "Any new job?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any new job?": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

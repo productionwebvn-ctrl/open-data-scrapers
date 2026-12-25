@@ -1,0 +1,238 @@
+{
+  "name": "Company websites → contacts → verified emails (Apify, free Actors)",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "websites",
+              "value": "={{ ['https://www.shopify.com','https://www.notion.so','https://www.basecamp.com'] }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "List of company websites",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "Actors",
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "IKpa6V6HOnrpufWro",
+          "mode": "list",
+          "cachedResultName": "Website Contact Finder & Email Extractor: Phones, Socials",
+          "cachedResultUrl": "https://console.apify.com/actors/IKpa6V6HOnrpufWro/input"
+        },
+        "actorInputMode": "json",
+        "customBody": "{\n  \"websites\": \"={{ $json.websites }}\",\n  \"maxPagesPerWebsite\": 5,\n  \"verifyEmails\": true,\n  \"onlyWithContacts\": true\n}"
+      },
+      "name": "Find contacts on each website",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        460,
+        300
+      ],
+      "credentials": {
+        "apifyApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// one row per email address, keep the company\nconst out = [];\nfor (const item of $input.all()) {\n  const site = item.json;\n  for (const e of (site.emails || [])) {\n    out.push({ json: { email: e.email || e, website: site.website || site.url, company: site.companyName || site.name || null, primary: site.primaryEmail === (e.email || e) } });\n  }\n}\nreturn out;"
+      },
+      "name": "One row per email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "name": "Collect emails",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        920,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "Actors",
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "zcmfq8klY5cLa0MkG",
+          "mode": "list",
+          "cachedResultName": "Email Validator & Verifier: Syntax, MX, Disposable, Typo Check",
+          "cachedResultUrl": "https://console.apify.com/actors/zcmfq8klY5cLa0MkG/input"
+        },
+        "actorInputMode": "json",
+        "customBody": "{\n  \"emails\": \"={{ $json.data.map(r => r.email) }}\",\n  \"checkDns\": true,\n  \"removeDuplicates\": true\n}"
+      },
+      "name": "Validate the emails",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        300
+      ],
+      "credentials": {
+        "apifyApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Score ≥ 70",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1380,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Contacts → verified emails\n1. Install the **Apify** community node (`@apify/n8n-nodes-apify`) and add your Apify API token as a credential.\n2. Put your websites in the **List of company websites** node (or replace it with a Google Sheets / CSV node).\n3. Run. Output: one row per email with `score` (0-100), `verdict`, MX check and the company it came from.\n\nBoth Actors are free to run at the moment (you pay only Apify compute, usually cents). Docs and examples: https://productionwebvn-ctrl.github.io/open-data-scrapers/website-contact-finder/?utm_source=n8n&utm_medium=template&utm_campaign=contacts",
+        "width": 640,
+        "height": 230
+      },
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "List of company websites",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List of company websites": {
+      "main": [
+        [
+          {
+            "node": "Find contacts on each website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find contacts on each website": {
+      "main": [
+        [
+          {
+            "node": "One row per email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One row per email": {
+      "main": [
+        [
+          {
+            "node": "Collect emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect emails": {
+      "main": [
+        [
+          {
+            "node": "Validate the emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate the emails": {
+      "main": [
+        [
+          {
+            "node": "Score ≥ 70",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

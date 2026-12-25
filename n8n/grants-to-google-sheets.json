@@ -1,0 +1,137 @@
+{
+  "name": "New Grants.gov opportunities → Google Sheets (weekly, Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "name": "Every Monday 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "Actors",
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "6LPOaXwlmxtMCU0Pm",
+          "mode": "list",
+          "cachedResultName": "Grants.gov Scraper: Federal Grant Opportunities, Deadlines",
+          "cachedResultUrl": "https://console.apify.com/actors/6LPOaXwlmxtMCU0Pm/input"
+        },
+        "actorInputMode": "json",
+        "customBody": "{\n  \"keywords\": [\n    \"climate\",\n    \"water\",\n    \"rural health\"\n  ],\n  \"statuses\": [\n    \"posted\",\n    \"forecasted\"\n  ],\n  \"onlyNew\": true,\n  \"includeDetails\": true,\n  \"maxItems\": 200\n}"
+      },
+      "name": "New grants this week",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "credentials": {
+        "apifyApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Grants",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "opportunityNumber"
+          ],
+          "schema": []
+        },
+        "options": {}
+      },
+      "name": "Append to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        300
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Weekly grant watch\nEvery Monday the Actor pulls Grants.gov opportunities for your keywords; `onlyNew: true` means only opportunities that appeared since the last run. Rows land in a sheet keyed by `opportunityNumber`, with title, agency, close date, award ceiling, eligibility and the Grants.gov link.\n\nCreate a sheet with a tab named `Grants` and paste its ID. Change `keywords`, add `closingWithinDays` for a deadline view.\n\nFree to run at the moment. Docs: https://productionwebvn-ctrl.github.io/open-data-scrapers/grants-gov-scraper/?utm_source=n8n&utm_medium=template&utm_campaign=grants",
+        "width": 680,
+        "height": 240
+      },
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday 08:00": {
+      "main": [
+        [
+          {
+            "node": "New grants this week",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New grants this week": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
