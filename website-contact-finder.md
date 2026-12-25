@@ -9,7 +9,7 @@ permalink: /website-contact-finder/
 
 Website email extractor and contact finder. Give it company websites, get one row per company: emails checked for a working mail server, validated phone numbers, LinkedIn, Facebook, Instagram and other social profiles, address and VAT ID. Free for now (platform usage only).
 
-<p><a class="btn" href="https://apify.com/best_celerytop/website-contact-finder" rel="noopener">Open in Apify Store (free to run)</a></p>
+<p><a class="btn" href="https://apify.com/best_celerytop/website-contact-finder?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=website-contact-finder" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Paste a list of company websites and get one clean row per company: email addresses checked for a working mail server, validated phone numbers, social profiles, postal address and VAT ID. The Actor reads the home page and the pages where businesses actually put their contact details (contact, imprint, about, and the terms or privacy page when nothing else has an address).
 

@@ -9,7 +9,7 @@ permalink: /remote-jobs-aggregator/
 
 Remote jobs aggregator: fresh remote jobs from RemoteOK, We Work Remotely, Himalayas, Remotive, Jobicy, Arbeitnow and Working Nomads in one clean format. Keyword, country and date filters, cross-board duplicate removal, salaries, an only-new mode for job alerts. Export JSON, CSV or Excel.
 
-<p><a class="btn" href="https://apify.com/best_celerytop/remote-jobs-aggregator" rel="noopener">Open in Apify Store (free to run)</a></p>
+<p><a class="btn" href="https://apify.com/best_celerytop/remote-jobs-aggregator?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=remote-jobs-aggregator" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Get fresh remote job postings from seven job boards and the Hacker News hiring thread in one run, in one consistent format. The Actor reads each board's own public job feed, merges the results, removes vacancies that appear on several boards, and can return only the jobs that are new since your last run.
 

@@ -9,7 +9,7 @@ permalink: /company-jobs-tracker/
 
 Open jobs straight from company career sites: Workday, SAP SuccessFactors, Oracle Cloud HCM, Greenhouse, Lever, Ashby, Workable, Recruitee, SmartRecruiters, Teamtailor, Personio. Career page URLs, company websites or names; keyword, location, remote and date filters; only-new mode. Free for now.
 
-<p><a class="btn" href="https://apify.com/best_celerytop/company-jobs-tracker" rel="noopener">Open in Apify Store (free to run)</a></p>
+<p><a class="btn" href="https://apify.com/best_celerytop/company-jobs-tracker?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=company-jobs-tracker" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Get every open job at the companies you care about, live from their career pages. Give the Actor company websites, career page URLs or plain names; it finds each company's applicant tracking system (ATS), reads it through that system's own public job-board API or public career site, and returns all openings in one consistent format. That includes the enterprise systems most job scrapers skip: Workday and SAP SuccessFactors. An only-new mode turns it into a monitor for fresh postings and hiring signals.
 

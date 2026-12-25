@@ -9,7 +9,7 @@ permalink: /email-validator-no-smtp/
 
 Bulk email validator and list cleaner without SMTP: syntax, domain and mail-server (MX) checks, 120,000+ disposable domains, role addresses, free providers, typo suggestions, a 0-100 score. Checks a pasted list or the dataset of another Actor. A fast, cheap first pass before paid verification.
 
-<p><a class="btn" href="https://apify.com/best_celerytop/email-validator-no-smtp" rel="noopener">Open in Apify Store (free to run)</a></p>
+<p><a class="btn" href="https://apify.com/best_celerytop/email-validator-no-smtp?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=email-validator-no-smtp" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 Clean an email list in seconds. The Actor checks every address for syntax errors, a domain that cannot receive mail, disposable providers, role addresses and common typos, and gives each one a clear verdict: `valid`, `risky`, `invalid` or `unknown`, plus a 0–100 deliverability score. Paste a list, or point it at the dataset of another Actor (a contact finder, a Google Maps scraper, a form export) and get the verdicts joined to the original rows.
 

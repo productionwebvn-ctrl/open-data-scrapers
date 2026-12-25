@@ -9,7 +9,7 @@ permalink: /domain-whois-dns-lookup/
 
 Domain availability checker, bulk WHOIS lookup and DNS checker in one. Test name ideas across many zones and keep the free ones, or check domain age, expiry, registrar and status over RDAP (the successor of WHOIS), plus MX, email provider, SPF, DMARC and DKIM. No API key.
 
-<p><a class="btn" href="https://apify.com/best_celerytop/domain-whois-dns-lookup" rel="noopener">Open in Apify Store (free to run)</a></p>
+<p><a class="btn" href="https://apify.com/best_celerytop/domain-whois-dns-lookup?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=domain-whois-dns-lookup" rel="noopener">Open in Apify Store (free to run)</a></p>
 
 One Actor for three jobs. Test brand or project name ideas across many zones (.com, .io, .ai, .dev and any other TLD) and keep only the names that are free. Check a list of domains for registration data from RDAP, the registries' official successor of WHOIS: age, expiry, registrar, status, nameservers. And read each domain's DNS and email setup: MX, email provider, SPF, DMARC and the DKIM selectors in use.
 
