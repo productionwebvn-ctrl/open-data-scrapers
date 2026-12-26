@@ -1,77 +1,122 @@
 {
-  "name": "New jobs on company career sites → Slack alerts (Apify, only new postings)",
+  "name": "Daily hiring digest: new jobs on company career sites → Google Sheets + Slack (Apify)",
   "nodes": [
     {
       "parameters": {
-        "content": "## Hiring alerts: new jobs on company career sites → Slack\n### How it works\nFor sales, recruiting and job seekers who watch specific companies. Every 12 hours the Apify Actor **Career Site Jobs Scraper** reads the companies' own career pages (Greenhouse, Lever, Ashby, Workday, SAP SuccessFactors, Oracle HCM, Personio, Workable, Recruitee, SmartRecruiters, Teamtailor), filters by your keywords and, with `onlyNew: true`, returns only jobs it has not seen before. The Actor keeps that memory on Apify, so no database is needed here. Each new job becomes one Slack message with title, location, hiring system and link. Result: a channel that shows hiring signals the day they appear.\n\n### Setup\n1. Install the Apify community node and add an **Apify API** credential (details in the note below).\n2. In **Companies and keywords**, replace the example companies (names, domains or career-page URLs) and keywords.\n3. Add a Slack credential in **Post to Slack** and set your channel.\n4. Run once manually: the first run returns every current job, because there is nothing to compare with yet. Activate the schedule after that.\nThe Actor is free to run at the moment; you pay only Apify compute (a run like this costs a fraction of a cent).\n\n### Customization\nAdd `locations`, `remoteOnly: true` or `postedWithinDays` to the Actor input. Replace Slack with Email, Telegram or a Google Sheet. Docs and example output: https://productionwebvn-ctrl.github.io/open-data-scrapers/company-jobs-tracker/?utm_source=n8n&utm_medium=template&utm_campaign=jobs\n",
-        "width": 600,
-        "height": 700
+        "content": "## Daily hiring digest: new jobs on company career sites → Google Sheets + Slack\n### How it works\nFor recruiters, sales teams and job seekers who track specific companies. Every morning the workflow:\n1. Reads the career pages of the companies you list through the Apify Actor **Career Site Jobs Scraper** (Greenhouse, Lever, Ashby, Workday, SAP SuccessFactors, Oracle HCM, Personio, Workable, Recruitee, SmartRecruiters, Teamtailor), with your keyword, location, remote and date filters.\n2. Compares the result with the jobs already stored in your Google Sheet and keeps only postings seen for the first time, so nothing is reported twice.\n3. Appends them to the sheet (one row per job, with a `status` column you can edit) and posts **one Slack digest grouped by company** instead of a flood of single messages.\n4. If Apify or Google Sheets fail, a short alert goes to the same channel instead of a silent miss.\n\n### Setup\n1. Install the Apify community node and add an **Apify API** credential (see the note below).\n2. Create an empty Google Sheet, paste its URL into **Settings** and add a Google Sheets credential to the two Sheets nodes. The header row is created on the first run.\n3. Add a Slack credential to the two Slack nodes and set the channel in **Settings**.\n4. Edit the companies and filters in **Settings**, run once manually (the first run fills the sheet, later runs report only what is new), then activate.\nThe Actor is free; you pay only Apify compute, a fraction of a cent per run.\n\n### Customization\nChange the schedule, `maxJobsInDigest` or `notifyWhenNothingNew` in Settings. Swap Slack for Email, Microsoft Teams or Telegram. Docs and example output: https://productionwebvn-ctrl.github.io/open-data-scrapers/company-jobs-tracker/?utm_source=n8n&utm_medium=template&utm_campaign=jobs\n",
+        "width": 640,
+        "height": 900
       },
       "name": "Sticky Note",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -700,
-        -60
+        -760,
+        -120
       ]
     },
     {
       "parameters": {
         "content": "## Community node and credential\n**Community node.** This template uses the Apify node from the package `@apify/n8n-nodes-apify` (tested with version 0.10.2 on n8n 2.50.20). Self-hosted: Settings → Community nodes → Install → enter the package name. n8n Cloud: it is listed in the community node registry; enable \"Verified community nodes visibility\" in admin settings, then search for Apify. Installation guide: https://docs.n8n.io/integrations/community-nodes/installation/gui-install/ . Credential: Apify API with a token from https://console.apify.com/settings/integrations .\n\n![Workflow](https://productionwebvn-ctrl.github.io/open-data-scrapers/assets/img/n8n/new-jobs-to-slack.png)",
-        "width": 600,
-        "height": 420
+        "width": 640,
+        "height": 440
       },
       "name": "Sticky Note2",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -700,
-        660
+        -760,
+        800
       ]
     },
     {
       "parameters": {
-        "content": "## Read only new jobs\nThe Actor reads the companies' career pages and remembers what it returned. Keywords are matched in the job title (set `searchInDescription: true` to search descriptions too).",
-        "width": 640,
-        "height": 330,
-        "color": 7
+        "content": "## Fill in Settings first\nCompanies (names, domains or career-page URLs), filters, the URL of an empty Google Sheet and your Slack channel. Everything else reads from here.",
+        "width": 320,
+        "height": 200,
+        "color": 3
       },
       "name": "Sticky Note3",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -40,
-        120
+        160,
+        60
       ]
     },
     {
       "parameters": {
-        "content": "## Alert\nOne message per new job. Nothing is sent when there are no new jobs.",
-        "width": 560,
-        "height": 330,
+        "content": "## 1 · Fetch today's matching jobs\nThe Actor reads every company's own career page and applies your filters. `descriptionFormat: 'none'` keeps the run fast. The Code node turns the result into flat rows with a stable `jobKey`. In parallel, the sheet with everything reported so far is read.",
+        "width": 540,
+        "height": 760,
         "color": 7
       },
       "name": "Sticky Note4",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        640,
-        120
+        500,
+        60
       ]
     },
     {
       "parameters": {
-        "content": "## Set your channel\nChange `#hiring-signals` to a channel your Slack credential can post to before activating.",
-        "width": 300,
-        "height": 160,
-        "color": 3
+        "content": "## 2 · Keep only unseen jobs\nMerge in \"keep non-matches\" mode on `jobKey`: jobs already in the sheet are dropped. Works on the very first run too, when the sheet is still empty.",
+        "width": 280,
+        "height": 560,
+        "color": 7
       },
       "name": "Sticky Note5",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        920,
-        -120
+        1060,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3 · Remember\nNew rows are appended to the sheet (header row created automatically). Edit the `status` column by hand; the workflow never touches existing rows.",
+        "width": 560,
+        "height": 300,
+        "color": 7
+      },
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4 · One digest per day\nGrouped by company, capped by `maxJobsInDigest`, with a link to the sheet. Nothing is posted when there is nothing new, unless `notifyWhenNothingNew` is on.",
+        "width": 820,
+        "height": 300,
+        "color": 7
+      },
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5 · Failures are reported, not swallowed\nIf Apify or Google Sheets return an error, the error output of the node is routed here and a short alert is posted to the same channel. For any other failure, set an Error Workflow in the workflow settings.",
+        "width": 560,
+        "height": 320,
+        "color": 7
+      },
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        560
       ]
     },
     {
@@ -79,18 +124,19 @@
         "rule": {
           "interval": [
             {
-              "field": "hours",
-              "hoursInterval": 12
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8
             }
           ]
         }
       },
-      "name": "Every 12 hours",
+      "name": "Every morning at 8:00",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
         0,
-        300
+        400
       ]
     },
     {
@@ -98,33 +144,81 @@
         "assignments": {
           "assignments": [
             {
-              "id": "c1",
+              "id": "s1",
               "name": "companies",
-              "value": "={{ ['stripe', 'https://boards.greenhouse.io/vercel', 'https://jobs.lever.co/plaid'] }}",
+              "value": "={{ ['stripe', 'https://boards.greenhouse.io/vercel', 'https://jobs.lever.co/plaid', 'ramp.com'] }}",
               "type": "array"
             },
             {
-              "id": "c2",
+              "id": "s2",
               "name": "keywords",
-              "value": "={{ ['engineer', 'data'] }}",
+              "value": "={{ ['engineer', 'data', 'product'] }}",
               "type": "array"
             },
             {
-              "id": "c3",
-              "name": "maxItems",
-              "value": 200,
+              "id": "s3",
+              "name": "excludeKeywords",
+              "value": "={{ ['intern'] }}",
+              "type": "array"
+            },
+            {
+              "id": "s4",
+              "name": "locations",
+              "value": "={{ [] }}",
+              "type": "array"
+            },
+            {
+              "id": "s5",
+              "name": "remoteOnly",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "s6",
+              "name": "postedWithinDays",
+              "value": 30,
               "type": "number"
+            },
+            {
+              "id": "s7",
+              "name": "maxJobs",
+              "value": 300,
+              "type": "number"
+            },
+            {
+              "id": "s8",
+              "name": "spreadsheetUrl",
+              "value": "https://docs.google.com/spreadsheets/d/PASTE_YOUR_SPREADSHEET_ID/edit",
+              "type": "string"
+            },
+            {
+              "id": "s9",
+              "name": "slackChannel",
+              "value": "#hiring-signals",
+              "type": "string"
+            },
+            {
+              "id": "s10",
+              "name": "maxJobsInDigest",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "s11",
+              "name": "notifyWhenNothingNew",
+              "value": false,
+              "type": "boolean"
             }
           ]
         },
         "options": {}
       },
-      "name": "Companies and keywords",
+      "name": "Settings",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        220,
-        300
+        240,
+        400
       ]
     },
     {
@@ -139,13 +233,13 @@
           "cachedResultUrl": "https://console.apify.com/actors/k9l9UmEw5chRThEqU/input"
         },
         "actorInputMode": "json",
-        "customBody": "={{ JSON.stringify({ companies: $json.companies, keywords: $json.keywords, onlyNew: true, maxItems: $json.maxItems, descriptionFormat: 'text' }) }}"
+        "customBody": "={{ JSON.stringify({ companies: $json.companies, keywords: $json.keywords, excludeKeywords: $json.excludeKeywords, locations: $json.locations, remoteOnly: $json.remoteOnly, postedWithinDays: $json.postedWithinDays, maxItems: $json.maxJobs, descriptionFormat: 'none' }) }}"
       },
-      "name": "Read new jobs",
+      "name": "Fetch matching jobs (Apify)",
       "type": "@apify/n8n-nodes-apify.apify",
       "typeVersion": 1,
       "position": [
-        460,
+        560,
         300
       ],
       "credentials": {
@@ -154,8 +248,70 @@
           "name": "Apify account"
         }
       },
-      "notesInFlow": false,
-      "notes": ""
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One clean row per job, with a stable key for de-duplication.\n// The Actor already applied your keyword / exclude / location / remote / date filters.\nconst today = new Date().toISOString().slice(0, 10);\nconst clean = (v) => (v && String(v).trim().toUpperCase() !== 'N/A') ? String(v).trim() : '';\nconst seen = new Set();\nconst rows = [];\nfor (const { json: j } of $input.all()) {\n  const key = j.id || j.url;\n  if (!key || !j.title || seen.has(key)) continue; // skip empty items and duplicates inside one run\n  seen.add(key);\n  rows.push({ json: {\n    jobKey: key,\n    firstSeen: today,\n    company: j.company || '',\n    title: j.title,\n    location: clean(j.location) || (Array.isArray(j.locations) ? j.locations.map(clean).filter(Boolean).join('; ') : ''),\n    remote: j.remote ? 'yes' : 'no',\n    workplaceType: j.workplaceType || '',\n    department: j.department || '',\n    employmentType: j.employmentType || '',\n    salary: clean(j.salaryText),\n    postedAt: (j.postedAt || '').slice(0, 10),\n    hiringSystem: j.atsName || j.ats || '',\n    url: j.url || '',\n    status: 'new', // edit this column in the sheet (contacted, applied, ignored...) - the workflow never overwrites rows\n  } });\n}\nreturn rows;"
+      },
+      "name": "Prepare rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        300
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Settings').first().json.spreadsheetUrl }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gid=0"
+        },
+        "options": {}
+      },
+      "name": "Read jobs already reported",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        820,
+        620
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByFields",
+        "fieldsToMatchString": "jobKey",
+        "joinMode": "keepNonMatches",
+        "outputDataFrom": "input1",
+        "options": {}
+      },
+      "name": "Keep only unseen jobs",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        1140,
+        400
+      ],
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -167,8 +323,8 @@
           },
           "conditions": [
             {
-              "id": "f1",
-              "leftValue": "={{ $json.title }}",
+              "id": "r1",
+              "leftValue": "={{ $json.jobKey }}",
               "rightValue": "",
               "operator": {
                 "type": "string",
@@ -181,12 +337,92 @@
         },
         "options": {}
       },
-      "name": "Keep real job rows",
+      "name": "Real rows only",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.2,
       "position": [
-        700,
-        300
+        1420,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Settings').first().json.spreadsheetUrl }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "name": "Append new jobs to the sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1680,
+        80
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build one Slack message (mrkdwn) grouped by company.\nconst s = $('Settings').first().json;\nconst esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst jobs = $input.all().map(i => i.json).filter(j => j.jobKey); // the empty placeholder item is dropped here\nconst today = new Date().toISOString().slice(0, 10);\nconst byCompany = {};\nfor (const j of jobs) (byCompany[j.company || 'Unknown company'] ||= []).push(j);\nconst companies = Object.keys(byCompany).sort((a, b) => byCompany[b].length - byCompany[a].length);\nconst limit = Number(s.maxJobsInDigest) || 25;\n// Fair share: every company gets at least a few lines, the rest is noted with a count.\nconst perCompany = Math.max(3, Math.floor(limit / Math.max(companies.length, 1)));\nlet shown = 0;\nconst lines = [];\nfor (const c of companies) {\n  const list = byCompany[c];\n  lines.push(`*${esc(c)}* — ${list.length} new`);\n  let k = 0;\n  for (const j of list) {\n    if (k >= perCompany || shown >= limit) break;\n    const meta = [j.location, j.remote === 'yes' ? 'remote' : null, j.salary, j.postedAt ? `posted ${j.postedAt}` : null].filter(Boolean).join(' · ');\n    lines.push(`• <${j.url}|${esc(j.title)}>${meta ? ' — ' + esc(meta) : ''}`);\n    k++; shown++;\n  }\n  if (k < list.length) lines.push(`_…and ${list.length - k} more from ${esc(c)} in the sheet_`);\n  lines.push('');\n}\nconst hidden = jobs.length - shown;\nconst sheetLink = s.spreadsheetUrl ? `<${s.spreadsheetUrl}|tracking sheet>` : 'tracking sheet';\nlet text;\nif (jobs.length === 0) {\n  text = `:mag: *Hiring digest ${today}* — no new jobs matching your criteria today.`;\n} else {\n  const n = jobs.length, c = companies.length;\n  text = `:briefcase: *Hiring digest ${today}* — ${n} new job${n === 1 ? '' : 's'} at ${c} compan${c === 1 ? 'y' : 'ies'}\\n\\n${lines.join('\\n').trim()}\\n`\n    + (hidden > 0 ? `\\n${hidden} of ${n} are listed above; every new job is in the ${sheetLink}.` : `\\nAll rows are saved in the ${sheetLink}.`);\n}\nreturn [{ json: { date: today, newJobs: jobs.length, companies: companies.length, shouldSend: jobs.length > 0 || s.notifyWhenNothingNew === true, text } }];"
+      },
+      "name": "Build digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1420,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "i1",
+              "leftValue": "={{ $json.shouldSend }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Anything to send?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        400
       ]
     },
     {
@@ -194,18 +430,71 @@
         "select": "channel",
         "channelId": {
           "__rl": true,
-          "value": "#hiring-signals",
-          "mode": "name"
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slackChannel }}"
         },
-        "text": "=*{{ $json.company }}* is hiring: <{{ $json.url }}|{{ $json.title }}>\n{{ $json.location || 'location n/a' }} · {{ $json.atsName }} · posted {{ ($json.postedAt || '').slice(0,10) }}",
-        "otherOptions": {}
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": true
+        }
       },
-      "name": "Post to Slack",
+      "name": "Post digest to Slack",
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.3,
       "position": [
-        940,
-        300
+        1940,
+        400
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e1",
+              "name": "text",
+              "value": "=:warning: *Job monitor failed* in node *{{ $prevNode.name }}*: {{ $json.error?.message || $json.error || $json.message || 'unknown error' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Describe the failure",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1420,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slackChannel }}"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": true
+        }
+      },
+      "name": "Alert in Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1680,
+        720
       ],
       "credentials": {
         "slackApi": {
@@ -216,44 +505,147 @@
     }
   ],
   "connections": {
-    "Every 12 hours": {
+    "Every morning at 8:00": {
       "main": [
         [
           {
-            "node": "Companies and keywords",
+            "node": "Settings",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Companies and keywords": {
+    "Settings": {
       "main": [
         [
           {
-            "node": "Read new jobs",
+            "node": "Fetch matching jobs (Apify)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read jobs already reported",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Read new jobs": {
+    "Fetch matching jobs (Apify)": {
       "main": [
         [
           {
-            "node": "Keep real job rows",
+            "node": "Prepare rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe the failure",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Keep real job rows": {
+    "Prepare rows": {
       "main": [
         [
           {
-            "node": "Post to Slack",
+            "node": "Keep only unseen jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read jobs already reported": {
+      "main": [
+        [
+          {
+            "node": "Keep only unseen jobs",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "Describe the failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep only unseen jobs": {
+      "main": [
+        [
+          {
+            "node": "Real rows only",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Real rows only": {
+      "main": [
+        [
+          {
+            "node": "Append new jobs to the sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append new jobs to the sheet": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Describe the failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build digest": {
+      "main": [
+        [
+          {
+            "node": "Anything to send?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything to send?": {
+      "main": [
+        [
+          {
+            "node": "Post digest to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Describe the failure": {
+      "main": [
+        [
+          {
+            "node": "Alert in Slack",
             "type": "main",
             "index": 0
           }
