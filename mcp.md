@@ -48,6 +48,17 @@ The generic MCP JSON works for Claude Desktop, Cursor and most clients that acce
 
 Apify also ships a configurator and a CLI (`apify mcp install cursor` and similar) that write this file for you; see the [Apify MCP documentation](https://docs.apify.com/platform/integrations/mcp).
 
+## 2b. Ready-made files
+
+Download a config and drop it into your client (replace the token placeholder):
+
+- [all-26.json](../mcp/all-26.json) — all 26 Actors plus Apify Store search and docs (Claude Desktop, Claude Code, Cursor, Windsurf); [VS Code variant](../mcp/all-26.vscode.json)
+- [sales-and-research.json](../mcp/sales-and-research.json) — contacts, email validation, domains, jobs, news, company report, shops, app reviews, screenshots, affiliate links; [VS Code variant](../mcp/sales-and-research.vscode.json)
+- [public-data.json](../mcp/public-data.json) — Grants.gov, ClinicalTrials.gov, CMS Open Payments, ORCID, Internet Archive, books, Dev.to; [VS Code variant](../mcp/public-data.vscode.json)
+- [developer-ecosystems.json](../mcp/developer-ecosystems.json) — Hugging Face, npm/PyPI, VS Code, Firefox, Edge, Artifact Hub, Atlassian; [VS Code variant](../mcp/developer-ecosystems.vscode.json)
+
+Where the file goes: Claude Desktop → claude_desktop_config.json; Claude Code → `.mcp.json` in the project or `claude mcp add --transport http apify "<url>" --header "Authorization: Bearer <token>"`; Cursor → `.cursor/mcp.json`; VS Code → `.vscode/mcp.json` (the VS Code variant asks for the token once and stores it securely). See the [folder with all files](../mcp/README.md).
+
 ## 3. What the agent sees
 
 - One tool per Actor, named `best_celerytop--<actor-name>`, with the Actor description and every input field (required fields marked, example values from the form).
