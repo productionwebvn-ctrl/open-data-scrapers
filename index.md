@@ -59,7 +59,7 @@ Claude, Cursor and other MCP clients can call any of these Actors as tools throu
 Three n8n workflows you can import as they are (Workflow menu → Import from file). Each uses the official Apify node and one or two of the tools above:
 
 - [Company websites → contacts → verified emails](n8n/contacts-to-verified-emails.json): Website Contact Finder + Email Validator, output filtered by score.
-- [New jobs at target companies → Slack](n8n/new-jobs-to-slack.json): Career Site Jobs Scraper with only-new mode, every 12 hours.
+- [Daily hiring digest: new jobs at target companies → Google Sheets + Slack](n8n/new-jobs-to-slack.json): Career Site Jobs Scraper, de-duplicated against a Google Sheet, one Slack digest per day grouped by company, failure alerts.
 - [New Grants.gov opportunities → Google Sheets](n8n/grants-to-google-sheets.json): weekly, keyed by opportunity number.
 
 ## All 26 tools by category
