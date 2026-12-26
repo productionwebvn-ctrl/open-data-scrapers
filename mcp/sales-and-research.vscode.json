@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "apify": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=best_celerytop/website-contact-finder,best_celerytop/email-validator-no-smtp,best_celerytop/domain-whois-dns-lookup,best_celerytop/company-jobs-tracker,best_celerytop/google-news-keyword-monitor,best_celerytop/company-research-report,best_celerytop/remote-jobs-aggregator,best_celerytop/shopify-woocommerce-products-scraper,best_celerytop/app-store-google-play-reviews-scraper,best_celerytop/website-screenshot-change-monitor,best_celerytop/travel-affiliate-link-checker,actors,docs",
+      "headers": {
+        "Authorization": "Bearer ${input:apify-token}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "apify-token",
+      "type": "promptString",
+      "description": "Apify API token",
+      "password": true
+    }
+  ]
+}

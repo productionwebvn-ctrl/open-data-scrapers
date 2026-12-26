@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "apify": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=best_celerytop/huggingface-hub-scraper,best_celerytop/package-registry-scraper,best_celerytop/vscode-extensions-scraper,best_celerytop/firefox-addons-scraper,best_celerytop/edge-addons-scraper,best_celerytop/artifact-hub-scraper,best_celerytop/atlassian-marketplace-scraper,actors,docs",
+      "headers": {
+        "Authorization": "Bearer ${input:apify-token}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "apify-token",
+      "type": "promptString",
+      "description": "Apify API token",
+      "password": true
+    }
+  ]
+}

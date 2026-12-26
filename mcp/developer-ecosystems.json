@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com?tools=best_celerytop/huggingface-hub-scraper,best_celerytop/package-registry-scraper,best_celerytop/vscode-extensions-scraper,best_celerytop/firefox-addons-scraper,best_celerytop/edge-addons-scraper,best_celerytop/artifact-hub-scraper,best_celerytop/atlassian-marketplace-scraper,actors,docs",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}

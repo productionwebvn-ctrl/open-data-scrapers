@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com?tools=best_celerytop/grants-gov-scraper,best_celerytop/clinical-trials-scraper,best_celerytop/cms-open-payments-scraper,best_celerytop/orcid-researchers-scraper,best_celerytop/internet-archive-scraper,best_celerytop/book-metadata-scraper,best_celerytop/devto-articles-scraper,actors,docs",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}
