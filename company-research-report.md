@@ -7,7 +7,7 @@ store_url: https://apify.com/best_celerytop/company-research-report?utm_source=o
 related:
   - title: "Website Contact Finder & Email Extractor: Phones, Socials"
     url: /website-contact-finder/
-  - title: "Career Site Jobs Scraper: Workday, Greenhouse, Lever, Ashby"
+  - title: "Career Site Jobs Scraper: Visa Sponsorship and H1B Jobs"
     url: /company-jobs-tracker/
   - title: "Domain Availability Checker, WHOIS & DNS: Age, Expiry, DKIM"
     url: /domain-whois-dns-lookup/

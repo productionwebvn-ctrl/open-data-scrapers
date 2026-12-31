@@ -5,7 +5,7 @@ description: "Remote jobs aggregator: fresh remote jobs from RemoteOK, We Work R
 permalink: /remote-jobs-aggregator/
 store_url: https://apify.com/best_celerytop/remote-jobs-aggregator?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=remote-jobs-aggregator
 related:
-  - title: "Career Site Jobs Scraper: Workday, Greenhouse, Lever, Ashby"
+  - title: "Career Site Jobs Scraper: Visa Sponsorship and H1B Jobs"
     url: /company-jobs-tracker/
 ---
 

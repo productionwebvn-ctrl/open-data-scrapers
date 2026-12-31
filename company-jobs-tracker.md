@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Career Site Jobs Scraper: Workday, Greenhouse, Lever, Ashby"
-description: "Open jobs straight from company career sites: Workday, SAP SuccessFactors, Oracle Cloud HCM, Greenhouse, Lever, Ashby, Workable, Recruitee, SmartRecruiters, Teamtailor, Personio. Career page URLs, company websites or names; keyword, location, remote and date filters; search 7,300+ career sites without a list. Free for now."
+title: "Career Site Jobs Scraper: Visa Sponsorship and H1B Jobs"
+description: "Find jobs with visa sponsorship (H1B, UK, EU), by skills, years of experience, languages or remote from your country, live on 7,300+ company career sites. Or read any company on Workday, Greenhouse, Lever, Ashby, SuccessFactors. Free for now."
 permalink: /company-jobs-tracker/
 store_url: https://apify.com/best_celerytop/company-jobs-tracker?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=company-jobs-tracker
 related:
@@ -16,12 +16,30 @@ n8n:
   text: "Every morning: the Actor reads the career pages you watch, the workflow drops everything already in your Google Sheet, appends the new postings (with a status column you can edit) and posts one Slack digest grouped by company. Failures are reported to the same channel."
 ---
 
-Get every open job at the companies you care about, live from their career pages. Give the Actor company websites, career page URLs or plain names; it finds each company's applicant tracking system (ATS), reads it through that system's own public job-board API or public career site, and returns all openings in one consistent format. That includes the enterprise systems most job scrapers skip: Workday and SAP SuccessFactors. No company list? Enter a job title and a place, and it searches 7,300+ company career sites. Change tracking marks jobs as new, changed, closed or reopened.
+Find jobs that offer **visa sponsorship**, match your **skills**, **experience** and **languages**, or can be done **remotely from your country**, live on 7,300+ company career sites. Or get every open job at the companies you name. Give the Actor company websites, career page URLs or plain names; it finds each company's applicant tracking system (ATS), reads it through that system's own public job-board API or public career site, and returns all openings in one consistent format. That includes the enterprise systems most job scrapers skip: Workday and SAP SuccessFactors. No company list? Enter a job title and a place, and it searches 7,300+ company career sites. Change tracking marks jobs as new, changed, closed or reopened.
 
 No login, no browser, no proxies, no API keys.
 
+## Visa sponsorship, skills, experience and languages
+
+Most job boards have no field for these, so the Actor reads them from the text of each job:
+
+| Column | What it holds |
+|---|---|
+| `visaSponsorship` | `offered`, `not offered`, `unclear` (the text says both), or `null` when the job says nothing |
+| `visaText` | the sentence it was read from, so you can check it at a glance |
+| `experienceYearsMin` | years of experience asked for; of `5-7 years` the 5, of `5 years or 3 with a Master's` the 3 |
+| `languages`, `languagesPreferred` | languages the job requires, and those it calls a plus |
+| `matchedSkills` | which of the skills you entered the job names |
+
+- These are fixed wording rules, not an AI and not an official register. Most jobs say nothing about visas; silence is reported as `null`, never as a yes or a no. Check the posting before you rely on it.
+- Visa and experience rules know English wording; languages are also recognised in German, French and Spanish postings.
+- SmartRecruiters, Breezy and Rippling give no job text, and so does any run without descriptions: the columns stay empty there, and the strict filters find nothing. The `DATA_QUALITY` record counts such jobs.
+- `remoteFrom` reads the job's locations: `germany` finds `Remote, Germany`, `Remote, EMEA` and `Anywhere`, not `Remote (US)`. A plain `Remote` does not say from where and is left out; use `remoteOnly` to include it.
+
 ## What you can do with it
 
+- **Jobs with visa sponsorship** – find employers that say they sponsor H-1B, UK or EU work visas, with the sentence as proof.
 - **Hiring signals for sales** – a company that opens ten engineering roles or its first sales role is telling you something. Track target accounts and react when they start hiring.
 - **Job alerts for a shortlist of companies** – watch the employers you want to work for and get only the new openings.
 - **Recruiting and market research** – see which roles, locations and salary ranges your competitors publish.
@@ -48,6 +66,12 @@ A career page URL or `system:company` is the most reliable form. A website works
 | `excludeKeywords` | array | Drop a job when any of these appears in its title. |
 | `locations` | array | Keep a job when one of its locations contains any of these, e.g. `london`, `germany`, `remote`. |
 | `remoteOnly` | boolean | Keep only remote jobs. |
+| `remoteFrom` | array | Keep remote jobs open to these countries, by country, region (EMEA, EU, APAC) or worldwide. |
+| `visaSponsorship` | string | `any` (default), `offered`, or `notRefused` (drops only jobs that say no). |
+| `skills` | array | Keep jobs that name these skills in the title or text. `skillsMatch`: `all` (default) or `any`. |
+| `maxExperienceYears` | integer | Drop jobs that ask for more years. Jobs without a number are kept. |
+| `languages` | array | Keep jobs that ask for one of these languages. |
+| `excludeLanguages` | array | Drop jobs that require any of these languages. |
 | `postedWithinDays` | integer | Keep jobs published in the last N days. |
 | `maxItems` | integer | Maximum number of jobs saved in the run. Default `500`. |
 | `maxItemsPerCompany` | integer | Maximum number of jobs read from one company. Default `1000`. |
@@ -145,7 +169,7 @@ With `trackChanges` on, the first run returns the current jobs marked `baseline`
 
 - 7,300+ career sites that had at least one open job when the directory was checked in December 2026: about 4,700 on Greenhouse and about 2,600 on Ashby. Their addresses come from the public Common Crawl web archive.
 - It is a large sample, not every employer: mostly technology and other fast-growing companies, with a lean towards the USA. Companies on other hiring systems are not part of it; add those by name or address.
-- Boards are read live, in the same fixed order each time. The search stops at `maxItems`; a full pass over the whole directory takes several minutes, and the log shows the progress.
+- Boards are read live. The first search begins at a random company; the search stops at `maxItems`, and **the same search run again goes on with the companies it did not reach**, so with repeated runs every company gets its turn. The position is kept in the store `company-jobs-tracker-state` in your account.
 - In a directory search keywords are matched against the job title (and the description, if you switch that on), not the department.
 - To follow a search every day, add `"onlyNew": true` and set `maxItems` high enough for a full pass.
 
@@ -161,6 +185,9 @@ The Actor is free at the moment: you pay only Apify platform usage of your own r
 
 **How do I find a company's identifier?**
 Open its career page and look at the address of a job posting. If it contains `greenhouse.io`, `lever.co`, `ashbyhq.com`, `workable.com`, `recruitee.com`, `smartrecruiters.com`, `teamtailor.com`, `breezy.hr`, `ats.rippling.com` or `myworkdayjobs.com`, paste that address into `companies`. A career site on the company's own domain with addresses like `/job/City-Title-12345/987654321/` is SuccessFactors: paste the careers page address.
+
+**How do I find jobs with visa sponsorship or H1B jobs?**
+Leave `companies` empty, set `visaSponsorship` to `offered` and add a job title or a country. The Actor reads the text of each job and returns those that say they sponsor, with the sentence. It does not use the US government's list of H-1B employers.
 
 **Does it collect personal data?**
 No. Only job postings that companies publish for candidates are read. Recruiter contact details are not collected.

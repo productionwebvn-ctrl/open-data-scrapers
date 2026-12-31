@@ -75,7 +75,7 @@ Each Actor page has its own one-tool config at the bottom. The full list:
 
 - [Website Contact Finder & Email Extractor: Phones, Socials](website-contact-finder/#use-with-ai-agents)
 - [Remote Jobs Aggregator: RemoteOK, WeWorkRemotely, Himalayas](remote-jobs-aggregator/#use-with-ai-agents)
-- [Career Site Jobs Scraper: Workday, Greenhouse, Lever, Ashby](company-jobs-tracker/#use-with-ai-agents)
+- [Career Site Jobs Scraper: Visa Sponsorship and H1B Jobs](company-jobs-tracker/#use-with-ai-agents)
 - [Domain Availability Checker, WHOIS & DNS: Age, Expiry, DKIM](domain-whois-dns-lookup/#use-with-ai-agents)
 - [Email Validator & Verifier: Syntax, MX, Disposable, Typo Check](email-validator-no-smtp/#use-with-ai-agents)
 - [Internet Archive & Wayback Machine Scraper: Books, Snapshots](internet-archive-scraper/#use-with-ai-agents)

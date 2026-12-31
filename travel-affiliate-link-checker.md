@@ -48,6 +48,7 @@ Outbound links to any other site are counted and, if you turn on **Also list oth
 | `maxPages` | Page limit per site, default 300, up to 5,000. |
 | `myAffiliateIds` | Optional. `booking=1234567`, `getyourguide=ABC123`, `viator=P00012345`, `klook=12345`, `12go=7654321`, `stay22=5f1a...`, `travelpayouts=123456`, `amazon=yourtag-20`. A bare ID is matched against every network. |
 | `checkDestinations` | On (default): every affiliate link is opened once to see whether it still works. |
+| `pageTraffic` | Optional visits per page, `https://myblog.com/hanoi-guide/,1234` or `/hanoi-guide/,1234`, one per line. Puts the problems on your most visited pages first. |
 | `includeOtherOutbound` | Adds rows for outbound links of unknown networks. |
 | `respectRobotsTxt` | Skips pages your `robots.txt` closes to crawlers. |
 
