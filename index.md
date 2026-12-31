@@ -54,6 +54,10 @@ Five real, downloadable tables built with these Actors (federal grants, recruiti
 
 Claude, Cursor and other MCP clients can call any of these Actors as tools through the Apify MCP server. [Ready-made configs for one tool or all 26 →](mcp/)
 
+## Call them as APIs from Postman
+
+[One Postman collection with all 26 tools](open-data-scrapers.postman_collection.json): every request already has an example body. In Postman choose Import, pick the file and put your free Apify API token into the `apify_token` variable. The format is Collection v2.1, which other API clients can read too.
+
 ## Ready-made automations
 
 Three n8n workflows you can import as they are (Workflow menu → Import from file). Each uses the official Apify node and one or two of the tools above:

@@ -1,0 +1,1360 @@
+{
+  "info": {
+    "name": "Open Data Scrapers: 26 ready-made web data APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "26 APIs that turn public websites and open registries into clean JSON or CSV: company jobs, contacts, domains, news, app reviews, Shopify catalogs, federal grants, clinical trials, npm and PyPI packages, browser extensions and more. They read public data only.\n\n## Start in three steps\n\n1. Create a free [Apify](https://apify.com) account and copy your API token from [Settings, API & Integrations](https://console.apify.com/settings/integrations).\n2. Import this collection and put the token into the **current value** of the `apify_token` variable. Do not save it as a shared value and do not paste it into a public workspace.\n3. Open any tool and press **Send**. Every request already has a working example body.\n\n## Cost\n\nThe tools themselves are free as of December 2026. Runs use the compute of your own Apify account.\n\n## Unofficial\n\nThese are independent tools. They are not made or endorsed by the sites and registries they read, or by Apify.\n\n[Documentation, examples and open datasets](https://productionwebvn-ctrl.github.io/open-data-scrapers/?utm_source=postman&utm_medium=collection&utm_campaign=collection)"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apify_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "apify_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tool",
+      "value": "grants-gov-scraper",
+      "type": "string"
+    },
+    {
+      "key": "run_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "dataset_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Start here: token, long runs, results",
+      "description": "For small jobs you do not need this folder: open any tool below and press Send. For big jobs start a run, check it, then get the results.",
+      "item": [
+        {
+          "name": "Check my token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.apify.com/v2/users/me",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "users",
+                "me"
+              ]
+            },
+            "description": "Answers 200 with your account when the token is right, 401 when it is not."
+          }
+        },
+        {
+          "name": "Start a run",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Run started', () => pm.response.to.have.status(201));",
+                  "const run = pm.response.json().data;",
+                  "pm.collectionVariables.set('run_id', run.id);",
+                  "pm.collectionVariables.set('dataset_id', run.defaultDatasetId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keywords\": [\n    \"rural health\"\n  ],\n  \"statuses\": [\n    \"posted\"\n  ],\n  \"eligibilities\": [\n    \"12\",\n    \"06\"\n  ],\n  \"closingWithinDays\": 60,\n  \"sortBy\": \"closeDateAsc\",\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~{{tool}}/runs",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~{{tool}}",
+                "runs"
+              ]
+            },
+            "description": "Starts a tool and answers at once. Set the `tool` variable to the name of any tool in this collection and send that tool's body. The run and dataset ids are saved for the next two requests."
+          }
+        },
+        {
+          "name": "Check a run",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.apify.com/v2/actor-runs/{{run_id}}?waitForFinish=60",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "actor-runs",
+                "{{run_id}}"
+              ],
+              "query": [
+                {
+                  "key": "waitForFinish",
+                  "value": "60",
+                  "description": "Wait up to 60 seconds for the run to finish"
+                }
+              ]
+            },
+            "description": "`data.status` becomes SUCCEEDED when the results are ready."
+          }
+        },
+        {
+          "name": "Get the results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.apify.com/v2/datasets/{{dataset_id}}/items?format=json&limit=100",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "datasets",
+                "{{dataset_id}}",
+                "items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                },
+                {
+                  "key": "limit",
+                  "value": "100",
+                  "description": "How many rows"
+                }
+              ]
+            },
+            "description": "Results of the last run started from this collection."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Companies, contacts and domains",
+      "item": [
+        {
+          "name": "Company Research Report by Domain: Jobs, Contacts, News, Apps",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"websites\": [\n    \"ramp.com\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~company-research-report/runs",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~company-research-report",
+                "runs"
+              ]
+            },
+            "description": "Company research by domain from open sources: one row per website with companyName, openJobs, hiringDepartments, primaryEmail, domainAgeYears, newsLast30d, shopPlatform, screenshotUrl, reportMarkdown. Sections: jobs, contacts, domain, news, apps, shop, screenshot. No LinkedIn, no people data.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/company-research-report?utm_source=postman&utm_medium=collection&utm_campaign=company-research-report)\n\nThis one takes minutes, so the request only starts the run. Then use **Check a run** and **Get the results** from the first folder; the run and dataset ids are filled in for you."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Run started', () => pm.response.to.have.status(201));",
+                  "const run = pm.response.json().data;",
+                  "pm.collectionVariables.set('run_id', run.id);",
+                  "pm.collectionVariables.set('dataset_id', run.defaultDatasetId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Website Contact Finder & Email Extractor: Phones, Socials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"websites\": [\n    \"apify.com\",\n    \"https://www.wikimedia.org\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~website-contact-finder/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~website-contact-finder",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Website contact finder and email extractor. Give it company websites (list, dataset or CSV/Sheet link), get one row per site: primaryEmail (mail server checked), emails with confidence, primaryPhone, socials (LinkedIn, Facebook, Instagram, X), address, vatId, technologies. No login, no mail sent.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/website-contact-finder?utm_source=postman&utm_medium=collection&utm_campaign=website-contact-finder)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "Email Validator & Verifier: Syntax, MX, Disposable, Typo Check",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emails\": [\n    \"jane.doe@gmail.com\",\n    \"info@wikipedia.org\",\n    \"test@mailinator.com\",\n    \"user@gmial.com\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~email-validator-no-smtp/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~email-validator-no-smtp",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Bulk email validator without SMTP: one row per address with status (valid, risky, invalid, unknown), reason, score 0-100, risk, hasMx, emailProvider, isDisposable, isRoleAddress, didYouMean. Checks a pasted list or another Actor's dataset; 120,000+ disposable domains. No mail is sent.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/email-validator-no-smtp?utm_source=postman&utm_medium=collection&utm_campaign=email-validator-no-smtp)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "Domain Availability Checker, WHOIS & DNS: Age, Expiry, DKIM",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domains\": [\n    \"apify.com\",\n    \"wikipedia.org\",\n    \"stripe.com\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~domain-whois-dns-lookup/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~domain-whois-dns-lookup",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Domain availability checker, bulk WHOIS (RDAP) and DNS lookup. One row per domain: availability, registrar, createdAt, expiresAt, domainAgeDays, daysUntilExpiry, mxRecords, emailProvider, dmarcPolicy, dkimSelectors. Input: a domain list, another run's dataset, or name ideas x TLDs. No API key.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/domain-whois-dns-lookup?utm_source=postman&utm_medium=collection&utm_campaign=domain-whois-dns-lookup)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "Google News Monitor: Brand Alerts, Publisher Links & Text",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"queries\": [\n    \"Apify\"\n  ],\n  \"maxItemsPerQuery\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~google-news-keyword-monitor/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~google-news-keyword-monitor",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Google News monitor for brands, competitors and keywords via the public Google News RSS feeds. One row per article: title, link (publisher's own URL), source, publishedAt, description, articleText, firstSeen. Any language and country; dedupe across queries; only-new mode for scheduled alerts.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/google-news-keyword-monitor?utm_source=postman&utm_medium=collection&utm_campaign=google-news-keyword-monitor)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "item": [
+        {
+          "name": "Career Site Jobs Scraper: Visa Sponsorship & H1B, Greenhouse",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companies\": [\n    \"https://boards.greenhouse.io/stripe\",\n    \"https://jobs.lever.co/spotify\",\n    \"https://jobs.ashbyhq.com/ramp\"\n  ],\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~company-jobs-tracker/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~company-jobs-tracker",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Search live jobs on 7,300+ company career sites: visa sponsorship and H1B jobs, skills, years of experience, languages, remote from your country. Or read any company on Workday, Greenhouse, Lever, Ashby, SuccessFactors, Personio. Tracks new and closed jobs.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/company-jobs-tracker?utm_source=postman&utm_medium=collection&utm_campaign=company-jobs-tracker)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "Remote Jobs Aggregator: RemoteOK, WeWorkRemotely, Himalayas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keywords\": [\n    \"engineer\",\n    \"developer\"\n  ],\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~remote-jobs-aggregator/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~remote-jobs-aggregator",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Remote jobs from RemoteOK, We Work Remotely, Himalayas, Remotive, Jobicy, Arbeitnow, Working Nomads and Hacker News in one format. One row per job: title, company, location, eligibleRegions, salaryMin, salaryMax, postedAt, url. Keyword, country and date filters, cross-board dedupe, only-new mode.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/remote-jobs-aggregator?utm_source=postman&utm_medium=collection&utm_campaign=remote-jobs-aggregator)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shops, app reviews and websites",
+      "item": [
+        {
+          "name": "Shopify & WooCommerce Products Scraper with Price Tracking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeUrls\": [\n    \"https://www.allbirds.com\",\n    \"https://woocommerce.com\"\n  ],\n  \"maxProductsPerStore\": 300\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~shopify-woocommerce-products-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~shopify-woocommerce-products-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Public product catalogs of Shopify and WooCommerce stores: one row per product or variant with title, url, vendor, price, compareAtPrice, currency, available, variants, imageUrl, priceChanged vs last run. Input: list of store/collection URLs or a dataset; keyword and in-stock filters. No login.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/shopify-woocommerce-products-scraper?utm_source=postman&utm_medium=collection&utm_campaign=shopify-woocommerce-products-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "Tiki.vn Scraper: Tiki Products, Prices & Reviews (Vietnam)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"searchQueries\": [\n    \"tai nghe bluetooth\"\n  ],\n  \"maxItems\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~tiki-vn-products-reviews-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~tiki-vn-products-reviews-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Scrapes Tiki.vn, Vietnam's online marketplace: one row per product with name, brand, price (VND), originalPrice, discountPercent, rating, reviewCount, quantitySold, sellerName, inStock, url. Input: search keywords, category IDs or product URLs; sort, optional details and reviews. No login.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/tiki-vn-products-reviews-scraper?utm_source=postman&utm_medium=collection&utm_campaign=tiki-vn-products-reviews-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "App Store & Google Play Scraper: Reviews, Charts, Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"apps\": [\n    \"https://apps.apple.com/us/app/whatsapp-messenger/id310633997\",\n    \"com.whatsapp\"\n  ],\n  \"countries\": [\n    \"us\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~app-store-google-play-reviews-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~app-store-google-play-reviews-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "App Store and Google Play reviews, app details, top charts and search in one run. One row per review: store, appTitle, country, rating, title, text, publishedAt, developerReply; no reviewer names. Input: app URLs, ids, package names or names; countries, star/date filters, only-new mode.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/app-store-google-play-reviews-scraper?utm_source=postman&utm_medium=collection&utm_campaign=app-store-google-play-reviews-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "Website Screenshot & Change Monitor: Full Page, Element, Diff",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startUrls\": [\n    \"https://apify.com/store\",\n    \"https://news.ycombinator.com\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~website-screenshot-change-monitor/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~website-screenshot-change-monitor",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Website screenshot and change monitor: screenshots of many URLs per run (full page or element by CSS selector; PNG, JPEG, WebP, PDF; desktop, tablet, phone) compared with the previous capture. One row per page: url, screenshotUrl, changed, changedPercent, diffUrl, title, httpStatus, device.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/website-screenshot-change-monitor?utm_source=postman&utm_medium=collection&utm_campaign=website-screenshot-change-monitor)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "Travel Affiliate Link Checker: Booking, GYG, Viator, Klook IDs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startUrls\": [\n    \"https://www.nomadicmatt.com\"\n  ],\n  \"maxPages\": 40\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~travel-affiliate-link-checker/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~travel-affiliate-link-checker",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Affiliate link checker for travel blogs: crawls your site (sitemap) and returns one row per link with network, affiliateId, idStatus, linkStatus, pageUrl, httpStatus, relSponsoredOrNofollow. Networks: Booking.com, GetYourGuide, Viator, Klook, 12Go, Stay22, Travelpayouts, Agoda, Trip.com, Amazon.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/travel-affiliate-link-checker?utm_source=postman&utm_medium=collection&utm_campaign=travel-affiliate-link-checker)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public records and research",
+      "item": [
+        {
+          "name": "Grants.gov Scraper: Federal Grants, Deadlines & Eligibility",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keywords\": [\n    \"rural health\"\n  ],\n  \"statuses\": [\n    \"posted\"\n  ],\n  \"eligibilities\": [\n    \"12\",\n    \"06\"\n  ],\n  \"closingWithinDays\": 60,\n  \"sortBy\": \"closeDateAsc\",\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~grants-gov-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~grants-gov-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Grants.gov scraper for US federal grants. One row per grant: opportunityNumber, title, agency, closeDate, awardCeiling, applicantTypes, contactEmail. Input: a list of keywords or opportunity numbers; filters by agency, category, eligibility, closingWithinDays; only-new mode. Official API, no key.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/grants-gov-scraper?utm_source=postman&utm_medium=collection&utm_campaign=grants-gov-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "ClinicalTrials.gov Scraper: Trial Sites & Investigator Contacts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conditions\": [\n    \"breast cancer\"\n  ],\n  \"statuses\": [\n    \"RECRUITING\"\n  ],\n  \"phases\": [\n    \"PHASE3\"\n  ],\n  \"sortBy\": \"lastUpdated\",\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~clinical-trials-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~clinical-trials-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "ClinicalTrials.gov scraper. One row per study: nctId, title, overallStatus, phases, leadSponsor, enrollmentCount, startDate, locations and site contacts. Input: conditions, interventions, sponsor, location, statuses, phases, updatedSince, or a list of NCT numbers. Official API, no login or proxy.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/clinical-trials-scraper?utm_source=postman&utm_medium=collection&utm_campaign=clinical-trials-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "CMS Open Payments Scraper: Physician & Pharma Payments Lookup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"programYears\": [\n    \"2024\"\n  ],\n  \"states\": [\n    \"NY\"\n  ],\n  \"specialty\": \"Cardiovascular\",\n  \"natureOfPayment\": \"Consulting Fee\",\n  \"minAmount\": 1000,\n  \"maxItems\": 500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~cms-open-payments-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~cms-open-payments-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "CMS Open Payments (Sunshine Act) scraper. One row per payment: recipientName, recipientState, manufacturer, amountUsd, paymentDate, natureOfPayment. Input: a list of program years (2019-2025) plus filters by physician name, NPI, state, specialty, company, product, minAmount. Official API, no key.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/cms-open-payments-scraper?utm_source=postman&utm_medium=collection&utm_campaign=cms-open-payments-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "ORCID Researcher Search: Profiles by Name, Institution, Keyword",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentInstitution\": \"Stanford University\",\n  \"keyword\": \"machine learning\",\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~orcid-researchers-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~orcid-researchers-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "ORCID researcher search. One row per ORCID iD: orcid, givenNames, familyName, currentEmployer, currentRole, worksCount, emails, keywords. Input: a list of search queries or ORCID ids, or fields institution, keyword, name, emailDomain, ROR id, DOI. Public ORCID API, no key, public data only.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/orcid-researchers-scraper?utm_source=postman&utm_medium=collection&utm_campaign=orcid-researchers-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "ISBN Lookup & Book Scraper: Open Library Metadata, Covers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isbns\": [\n    \"978-0-8129-1730-7\",\n    \"9780140328721\"\n  ],\n  \"subject\": \"chess\",\n  \"language\": \"eng\",\n  \"sortBy\": \"topRated\",\n  \"maxItems\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~book-metadata-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~book-metadata-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Open Library book metadata and bulk ISBN lookup. One row per book: title, authors, firstPublishYear, publishers, isbn13, ratingAverage, coverUrl, description. Input: a list of ISBNs or search queries, plus title, author, subject and publisher filters. Official Open Library API, no key.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/book-metadata-scraper?utm_source=postman&utm_medium=collection&utm_campaign=book-metadata-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "Wayback Machine Scraper: Page History, Snapshots & Archive.org",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"queries\": [\n    \"chess openings\"\n  ],\n  \"mediaType\": \"texts\",\n  \"sortBy\": \"mostDownloaded\",\n  \"fileFormats\": [\n    \"pdf\",\n    \"epub\"\n  ],\n  \"maxItems\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~internet-archive-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~internet-archive-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Wayback Machine and Internet Archive scraper. One row per Wayback snapshot: url, snapshotAt, statusCode, changedSinceLast, snapshotUrl; or per archive.org item: title, year, downloads, files. Input: a list of URLs or domains with date range, or search queries. Public APIs, no login.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/internet-archive-scraper?utm_source=postman&utm_medium=collection&utm_campaign=internet-archive-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Developer ecosystems",
+      "item": [
+        {
+          "name": "npm & PyPI Scraper: Package Downloads, Stats & Dependencies",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ecosystem\": \"npm\",\n  \"queries\": [\n    \"http client\"\n  ],\n  \"sortBy\": \"popularity\",\n  \"minWeeklyDownloads\": 10000,\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~package-registry-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~package-registry-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Scrapes npm and PyPI: one row per package with name, latestVersion, license, weeklyDownloads, monthlyDownloads, dependencies, maintainers, repository, deprecated, url. Input: list of package names (npm or PyPI) or npm keyword searches; ranking, minimum downloads. Official registry APIs, no key.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/package-registry-scraper?utm_source=postman&utm_medium=collection&utm_campaign=package-registry-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "HuggingFace Scraper: Hugging Face Models, Datasets & Spaces",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"models\",\n  \"task\": \"text-generation\",\n  \"license\": \"apache-2.0\",\n  \"library\": \"transformers\",\n  \"sortBy\": \"downloads\",\n  \"minDownloads\": 10000,\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~huggingface-hub-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~huggingface-hub-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Scrapes the Hugging Face Hub: one row per model, dataset or Space with id, downloads, likes, license, task, library, parameters, baseModels, lastModified, url. Input: search queries or repository ids plus author, task, library, license, language and tag filters. Official Hub API, no token.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/huggingface-hub-scraper?utm_source=postman&utm_medium=collection&utm_campaign=huggingface-hub-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "VSCode Extension Scraper: VS Code Marketplace Installs, Ratings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"AI\",\n  \"sortBy\": \"installs\",\n  \"minInstalls\": 10000,\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~vscode-extensions-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~vscode-extensions-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Scrapes the VS Code Marketplace: one row per extension with extensionId, displayName, publisher, installs, averageRating, ratingCount, latestVersion, vsixUrl, url. Input: search queries, publisher, category, tags or extension ids; sort and min installs. Official gallery API, no key.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/vscode-extensions-scraper?utm_source=postman&utm_medium=collection&utm_campaign=vscode-extensions-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "Firefox Addons Scraper: Extension Users, Ratings, Permissions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"privacy-security\",\n  \"sortBy\": \"users\",\n  \"minUsers\": 10000,\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~firefox-addons-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~firefox-addons-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Scrapes Firefox add-ons from addons.mozilla.org (AMO): one row per add-on with name, averageDailyUsers, weeklyDownloads, ratingAverage, ratingCount, isRecommended, permissions, fileUrl, url. Input: search queries, category, tag, author or add-on URLs; sort, min users, optional reviews. No key.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/firefox-addons-scraper?utm_source=postman&utm_medium=collection&utm_campaign=firefox-addons-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "Microsoft Edge Addons Scraper: Extension Installs & Ratings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"queries\": [\n    \"password manager\",\n    \"vpn\"\n  ],\n  \"addonType\": \"extensions\",\n  \"minInstalls\": 10000,\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~edge-addons-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~edge-addons-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Scrapes the Microsoft Edge Add-ons store: one row per extension or theme with name, developer, activeInstalls, averageRating, ratingCount, version, permissions, isFeatured, url. Input: search queries, category, type or store links; min rating/installs, locale. Store's own JSON endpoints, no key.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/edge-addons-scraper?utm_source=postman&utm_medium=collection&utm_campaign=edge-addons-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "Atlassian Marketplace Scraper: Jira Apps, Vendors & Pricing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"queries\": [\n    \"time tracking\"\n  ],\n  \"applications\": [\n    \"jira\"\n  ],\n  \"hostings\": [\n    \"cloud\"\n  ],\n  \"cost\": \"paid\",\n  \"minInstalls\": 500,\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~atlassian-marketplace-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~atlassian-marketplace-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Atlassian Marketplace scraper for Jira, Confluence and Bitbucket apps. One row per app: name, vendorName, installs, averageRating, reviewCount, pricingTiers, latestVersion, url. Input: search queries, app URLs or keys, or browse by product, hosting, cost and list. Public API, no login or key.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/atlassian-marketplace-scraper?utm_source=postman&utm_medium=collection&utm_campaign=atlassian-marketplace-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "Artifact Hub Scraper: Helm Charts, Operators & K8s Packages",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"queries\": [\n    \"postgres\"\n  ],\n  \"kinds\": [\n    \"helm\"\n  ],\n  \"sortBy\": \"stars\",\n  \"verifiedPublisherOnly\": true,\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~artifact-hub-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~artifact-hub-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Scrapes Artifact Hub: one row per Helm chart, operator or policy with name, kind, repository, stars, version, securityCritical, securityHigh, license, verifiedPublisher, url. Input: search queries, kinds, categories, repositories or package links; sort, min stars. Public API, no key.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/artifact-hub-scraper?utm_source=postman&utm_medium=collection&utm_campaign=artifact-hub-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        },
+        {
+          "name": "Dev.to Scraper: DevTo Articles, Authors, Reactions & Comments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tags\": [\n    \"python\",\n    \"ai\"\n  ],\n  \"feed\": \"top\",\n  \"topDays\": 30,\n  \"minReactions\": 20,\n  \"maxItems\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://api.apify.com/v2/acts/best_celerytop~devto-articles-scraper/run-sync-get-dataset-items?format=json",
+              "protocol": "https",
+              "host": [
+                "api",
+                "apify",
+                "com"
+              ],
+              "path": [
+                "v2",
+                "acts",
+                "best_celerytop~devto-articles-scraper",
+                "run-sync-get-dataset-items"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json",
+                  "description": "json, csv, xlsx, xml or rss"
+                }
+              ]
+            },
+            "description": "Dev.to articles scraper. One row per article: title, url, tags, reactions, commentsCount, publishedAt, author with twitter and github. Input: a list of tags, usernames or article URLs; feed newest, top or rising; publishedAfter, minReactions; optional full text, comments. Forem API, no key.\n\n[All input fields and an example of the output](https://apify.com/best_celerytop/devto-articles-scraper?utm_source=postman&utm_medium=collection&utm_campaign=devto-articles-scraper)\n\nThe response is the list of results. If the run needs more than 5 minutes, Apify answers with a timeout error while the run goes on: use **Start a run** from the first folder for big jobs."
+          }
+        }
+      ]
+    }
+  ]
+}
