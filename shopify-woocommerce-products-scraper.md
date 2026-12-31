@@ -64,6 +64,39 @@ Example input:
 }
 ```
 
+## Only what changed: catalog tracking
+
+Switch on **Only catalog changes since the last run** (`trackCatalogChanges`) and the dataset holds just the differences since the previous run of each store. The first run stores the starting point and returns **no rows**; from the second run on you get one row per product (or variant) that changed.
+
+| Field | Meaning |
+| --- | --- |
+| `changeType` | `new`, `price_changed`, `out_of_stock`, `back_in_stock`, `changed` (title, link, brand, type, SKU, "was" price or number of variants) or `removed` |
+| `changeTypes` | all kinds that apply, for example sold out **and** repriced; `changeType` is the first of them |
+| `changes` | list of `{ field, from, to }` with the old and new values |
+| `previousPrice`, `priceChange`, `priceChangePercent`, `previousAvailable` | the previous state |
+| `priceMin30d`, `priceMax30d`, `priceHistory` | lowest and highest price of the last 30 days and the price points `{ at, price }`. A point is stored only when a run sees a new price, so the history starts with your first run and knows only the prices seen by your runs |
+| `firstSeenAt`, `lastSeenAt`, `removedAt`, `returned` | when tracking first and last saw the product; `returned` marks one that came back after being removed |
+
+How false alarms are avoided:
+
+- **Removed** is reported only when the catalog was read to its end. If the reading stopped at `Max products per store`, at an error or at the run timeout, nothing is called removed. In catalogs of several pages a product must be missing in two runs in a row, because products move between pages while they are read. The same applies when more than half of a catalog disappears at once.
+- **New** is reported only if an earlier run had read the whole catalog, or the store's own publishing date is later than the start of tracking. Set `Max products per store` above the size of the catalog for complete results.
+- Your keyword and stock filters decide which differences are reported, never what counts as removed. With **In-stock only**, a product that just sold out is still reported.
+- Differences that do not fit into **Max rows in total** or your spending limit are reported by the next run.
+- Shopify stores are asked for the prices of their home country, so results do not depend on where the run happens. If a store still answers in another currency, prices are stored again and not compared.
+
+A product that a store hides when it is sold out looks like a removed one: the public catalog does not tell the difference. For a Shopify collection URL, "removed" means it left that collection. Images, tags and descriptions are not compared. This mode keeps its own snapshot in the same key-value store and replaces **Track price changes** for that run. `SUMMARY` gives the counts per store under `results[].catalog`.
+
+## The same product in several stores
+
+**Compare the stores with each other** (`compareStores`) writes a `STORE_COMPARISON` record to the key-value store (the dataset stays as it is). Each match lists the price, stock and link per store, the cheapest store (in stock first) and the difference in percent. Products are matched by:
+
+1. **Barcode** (EAN, UPC, GTIN with a valid check digit), confidence `high`. WooCommerce publishes it when the shop owner fills it in; **Shopify's public catalog has no barcodes**.
+2. **SKU and brand**, confidence `medium`. Works when shops use the manufacturer's article number as SKU. Sizes and colours are matched one by one.
+3. **Brand and title** after normalising case and punctuation, confidence `low`: check these before relying on them. The lowest price of the product in each store is compared.
+
+Prices in different currencies are listed but never compared or converted. Your keyword and stock filters apply. Shops that write their own SKUs and titles will not match, so few or no matches does not mean that the shops sell different things. The record lists up to 5 000 matches.
+
 ## How to run it
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).

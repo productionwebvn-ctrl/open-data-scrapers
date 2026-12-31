@@ -79,6 +79,25 @@ Outbound links to any other site are counted and, if you turn on **Also list oth
 }
 ```
 
+## Tracking changes between runs
+
+Turn on `trackChanges` and run the Actor on a schedule. The first run is the starting point (`problemStatus = baseline`). From the second run on:
+
+- `problemStatus` is `new`, `still there` or `fixed`, with `firstSeenAt`, `fixedAt` and `fixedReason` (`corrected`, `link removed or replaced`, `page removed`). A row can have several problems; each one in `problems` has its own status, and `hasNewProblem` is true when any of them is new.
+- Links that are not on your pages any more get a row too: either as `fixed` (you removed a dead link or one without your ID) or as `disappeared` (an affiliate link that was fine is gone). Replacing a link on the same page with a new version of it does not count as a disappearance.
+- Rows are sorted with new problems first, then fixed ones, then the rest. Links without problems are still listed, unless you turn on `onlyChanges`; `SUMMARY` and `REPORT` then still count everything that is open.
+- `SUMMARY` gets a `changes` block with new, fixed and remaining problems and the number of disappeared links.
+
+What it does not guess:
+
+- A problem is called fixed only when its page was read this time and, for broken links, when the link itself gave a clear answer. Pages beyond the page limit, pages that failed, and links that refused the check or timed out keep their earlier state and are counted as `notRechecked`.
+- A page that answers 404 or 410 in two runs in a row counts as removed: its problems are closed with `fixedReason = page removed` and its links are not reported as disappeared. When the whole site is scanned, up to 200 known pages per run that the site no longer lists are asked whether they still exist. Any other error keeps the earlier state.
+- When most links or problems vanish at once, that is often a page that loaded half empty. They are counted as `waitingForConfirmation` and reported by the next run if they are still gone.
+- If the spending limit stops a run before all rows are saved, the changes that were not saved are reported again next time.
+- A problem on a page that was never read before counts as new and is marked `onNewPage` in `problems`. Raising the page limit therefore brings a batch of "new" problems once.
+
+The history is kept in the key-value store `affiliate-link-checker-changes` in your account. Delete it, or use another `trackingName`, to start over.
+
 ## How to run it
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).

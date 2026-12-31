@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Career Site Jobs Scraper: Workday, Greenhouse, Lever, Ashby"
-description: "Open jobs straight from company career sites: Workday, SAP SuccessFactors, Oracle Cloud HCM, Greenhouse, Lever, Ashby, Workable, Recruitee, SmartRecruiters, Teamtailor, Personio. Career page URLs, company websites or names; keyword, location, remote and date filters; only-new mode. Free for now."
+description: "Open jobs straight from company career sites: Workday, SAP SuccessFactors, Oracle Cloud HCM, Greenhouse, Lever, Ashby, Workable, Recruitee, SmartRecruiters, Teamtailor, Personio. Career page URLs, company websites or names; keyword, location, remote and date filters; search 7,300+ career sites without a list. Free for now."
 permalink: /company-jobs-tracker/
 store_url: https://apify.com/best_celerytop/company-jobs-tracker?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=company-jobs-tracker
 related:
@@ -16,7 +16,7 @@ n8n:
   text: "Every morning: the Actor reads the career pages you watch, the workflow drops everything already in your Google Sheet, appends the new postings (with a status column you can edit) and posts one Slack digest grouped by company. Failures are reported to the same channel."
 ---
 
-Get every open job at the companies you care about, live from their career pages. Give the Actor company websites, career page URLs or plain names; it finds each company's applicant tracking system (ATS), reads it through that system's own public job-board API or public career site, and returns all openings in one consistent format. That includes the enterprise systems most job scrapers skip: Workday and SAP SuccessFactors. An only-new mode turns it into a monitor for fresh postings and hiring signals.
+Get every open job at the companies you care about, live from their career pages. Give the Actor company websites, career page URLs or plain names; it finds each company's applicant tracking system (ATS), reads it through that system's own public job-board API or public career site, and returns all openings in one consistent format. That includes the enterprise systems most job scrapers skip: Workday and SAP SuccessFactors. No company list? Enter a job title and a place, and it searches 7,300+ company career sites. Change tracking marks jobs as new, changed, closed or reopened.
 
 No login, no browser, no proxies, no API keys.
 
@@ -99,6 +99,55 @@ Example input:
     "scrapedAt": "2026-11-09T05:03:44.569Z"
 }
 ```
+
+## Three ways to use it
+
+**1. Search all companies.** Leave `companies` empty:
+
+```json
+{ "keywords": ["data analyst"], "locations": ["germany"], "maxItems": 100 }
+```
+
+**2. Read the companies you name.**
+
+```json
+{ "companies": ["ramp.com", "https://boards.greenhouse.io/stripe"], "keywords": ["engineer"] }
+```
+
+**3. Watch them for changes.** Put this on a schedule:
+
+```json
+{ "companies": ["ramp.com", "https://boards.greenhouse.io/stripe"], "trackChanges": true }
+```
+
+## Change tracking
+
+With `trackChanges` on, the first run returns the current jobs marked `baseline`. Every later run returns only what is different:
+
+| `changeType` | Meaning |
+|---|---|
+| `new` | The job was not there in the previous run |
+| `changed` | Title, department, team, location, workplace, employment type or pay is different; `changes` lists each field with its old and new value |
+| `closed` | The job is gone from the career site; `closedAt` is the time this Actor noticed it |
+| `reopened` | A closed job is back |
+
+```json
+{ "changeType": "changed", "company": "Acme", "title": "Senior Data Analyst", "changes": [{ "field": "title", "from": "Data Analyst", "to": "Senior Data Analyst" }], "firstSeenAt": "2026-12-31T02:27:19.819Z", "closedAt": null }
+```
+
+- **A failed page is not a closed job.** If a career site does not answer, nothing is marked closed and the previous state is kept. If more than half of a company's jobs vanish at once, or the system is read page by page (Workday, SuccessFactors, Oracle, SmartRecruiters), a job is reported closed only after a second run without it.
+- `RUN_SUMMARY` holds, per company, the open jobs before and now, the number of new, changed and closed jobs, and the same by department.
+- Changes in the description text are not reported.
+- Switching descriptions on or off between runs refreshes the stored values without reporting changes for that run.
+- Snapshots are kept in a store named `company-jobs-tracker-changes` in your account.
+
+## The company directory
+
+- 7,300+ career sites that had at least one open job when the directory was checked in December 2026: about 4,700 on Greenhouse and about 2,600 on Ashby. Their addresses come from the public Common Crawl web archive.
+- It is a large sample, not every employer: mostly technology and other fast-growing companies, with a lean towards the USA. Companies on other hiring systems are not part of it; add those by name or address.
+- Boards are read live, in the same fixed order each time. The search stops at `maxItems`; a full pass over the whole directory takes several minutes, and the log shows the progress.
+- In a directory search keywords are matched against the job title (and the description, if you switch that on), not the department.
+- To follow a search every day, add `"onlyNew": true` and set `maxItems` high enough for a full pass.
 
 ## How to run it
 

@@ -55,6 +55,32 @@ Example input:
 }
 ```
 
+## Analysis report
+
+Switch on **Write an analysis report** (`analyzeReviews`) and the run also writes a report to its key-value store. The dataset rows do not change.
+
+| Record | Content |
+| --- | --- |
+| `REVIEW_ANALYSIS.html` | readable page with a comparison of the apps and a section per app |
+| `REVIEW_ANALYSIS` | the comparison as JSON, the rules used, and the names of the reports per app |
+| `REVIEW_REPORT-<store>-<app id>` and the same name with `.html` | the full report of one app |
+
+Each report has:
+
+- **Stars**: distribution, average and share of 1–3 star reviews, by month and by country.
+- **Versions**: average per app version. A version is flagged as worse only when it and the previous version with enough reviews both have **at least 30 reviews**, its average is at least 0.5 stars lower, and the difference exceeds two standard errors. This shows that the ratings fell at that time, not why.
+- **Complaint themes** in 1–3 star reviews: crashes and bugs, login, payments and subscriptions, ads, speed and battery, updates, support, missing features, usability, lost data and notifications, content quality, privacy and spam. Each comes with its share, the words that matched and up to 3 short quotes.
+- **Feature requests**: phrases such as "please add", "I wish it had" or "would be nice if".
+- **Not covered**: the share of reviews that no rule matched.
+
+What to know before you rely on it:
+
+- Themes are **keyword rules, not an AI reading the text**. The patterns are listed in the JSON. Irony and unusual wording are missed, and a word can match in the wrong sense. In our test runs on large apps, 40 to 80% of the low-star reviews matched no theme, often because they were very short ("bad app").
+- The rules cover **English only**. Reviews in other languages count in the ratings, but almost none of them match a theme. The report estimates how many there are.
+- The report uses all reviews read in this run, not every review of the app. **Posted after** applies; the star filters, **Only new reviews** and the row limit do not, so the star distribution stays complete. For popular apps 500 newest reviews may cover only a few days: raise **Max reviews per app and country** for a trend over months (the App Store ends at 500).
+- An app read in several countries gets one report. Google Play often returns the same reviews for several countries; duplicates are counted once.
+- Quotes carry no reviewer names. E-mail addresses, links, @handles and long numbers inside a quote are masked; a name that someone typed into the review text is not recognised.
+
 ## How to run it
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).

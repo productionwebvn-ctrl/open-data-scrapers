@@ -59,6 +59,40 @@ Example input:
 }
 ```
 
+## Page health (optional)
+
+Turn on **Check page health** (`checkHealth`) and every page also gets a technical check, read from the same tab that takes the screenshot:
+
+| Checked | Reported as a problem when |
+| --- | --- |
+| HTTP status, redirect target | the page answers with an error, or its domain does not exist (high) |
+| SSL certificate, days left | the browser refuses it (high), fewer than 14 days left (medium) |
+| `noindex` in the robots meta tag or the `X-Robots-Tag` header | present (high) |
+| Texts and links you require (`mustContain`) | missing (high) |
+| Links and images on the page | they answer 404, 410 or a server error twice, or the domain does not exist (medium) |
+| Canonical | it names another address (medium) |
+| Title, meta description, H1 | missing (title medium, the others low) |
+
+New fields in the row:
+
+- `healthStatus`: `ok`, `problems` or `could not check`.
+- `healthProblems`: type, severity, message, address, `suggestedFix`, and `status`: `baseline` (first run), `new`, `still there` or `fixed`, with `firstSeenAt` and `fixedAt`. `newProblems` is the number of new ones.
+- `healthChanges`: what changed since the previous run in HTTP status, final address, title, description, H1, canonical and noindex, with the old and the new value.
+- `health`: all values, the counts and the lists of broken links and images.
+
+`SUMMARY.health` has the totals and the pages with problems or changes, ready for an e-mail or Slack step.
+
+**Must contain** takes one text or link address per line; `*` stands for anything. `booking.com/*aid=1234567` keeps an eye on an affiliate link, `Add to cart` on a button. Put part of the page address in front to limit a line to some pages: `/hanoi-guide => partner_id=ABC123`.
+
+Good to know:
+
+- Links and images are requested once per run, at most two at a time per site, by a checker that names itself `WebsiteChangeMonitor`. By default at most 50 links per page and 50 images the browser had not loaded itself (`maxHealthLinks`, up to 300); the rest is counted as `overLimit`. These requests do not go through the proxy. Links such as log-out, unsubscribe or add-to-cart are left alone.
+- 401, 403, 429 and other refusals, 503 and timeouts are "could not check", never "broken". The same goes for the page itself: when it refuses the visit or does not load in time, earlier problems keep their state.
+- "Fixed" needs proof: the page was read and the link answered. If five or more links vanish at once, the next run confirms it first.
+- With several devices the check runs once per page, with the first device of the list; the other rows do not have the health fields.
+- Health is always compared with the previous run, also when the screenshots are compared with the first capture. With **Compare with the previous capture** off, only the current problems are listed.
+- It is part of normal runs only, not of the server interface, and does not apply to your own HTML.
+
 ## How to run it
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
