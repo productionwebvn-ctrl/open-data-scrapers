@@ -30,8 +30,8 @@ Give it company websites and get **one research report per company**, assembled 
 | **Hiring** | How many jobs are open, in which departments and locations, how many were posted in the last 30 days, remote share, which hiring system they use | the company's own career page (Greenhouse, Lever, Ashby, Workable, Recruitee, SmartRecruiters, Teamtailor, Breezy, Rippling, Workday, SAP SuccessFactors, Oracle Cloud HCM, Personio) |
 | **Contacts** | General email and phone, address, social profiles, contact page | the company website |
 | **Domain** | Registration date and age, registrar, expiry, mail provider, DMARC/DKIM | public domain records (RDAP/WHOIS, DNS) |
-| **News** | Articles of the last 30 days that mention the company, by source, with the publisher's own links and, on request, the article text | Google News RSS and the publishers' pages |
-| **Apps** | The company's apps in the App Store and Google Play, store ratings, the newest reviews and the worst of them | the two app stores' public feeds |
+| **News** | Articles of the last 30 days about this company and not about a namesake, by source, with the publisher's own links and, on request, the article text | Google News RSS and the publishers' pages |
+| **Apps** | The company's app in the App Store and Google Play, checked against its website, store ratings, the newest reviews and the worst of them | the two app stores' public feeds |
 | **Shop** | Whether the site is a Shopify or WooCommerce store, how many products, price range, what sells | the shop's public catalog |
 | **Homepage** | A screenshot and the page title | the website |
 
@@ -60,6 +60,15 @@ Example input:
     "language": "en"
 }
 ```
+
+## Is it really this company?
+
+Square, Target, Clay or Front are ordinary words: a search by name brings Times Square, obituaries and front offices. So news and apps are checked before they are counted.
+
+- **Apps** are taken from the store links on the company's homepage. Without links, the stores are searched and an app counts only if its developer gives the company's website, or carries the company's distinctive name.
+- **News**: when the name is an ordinary English word (looked up in Wiktionary), the search also uses words from the company's homepage, and every article is checked: published by the company, names its website, or has the name in the headline together with the company's field or a business context. "Times Square" or "ramp up" is dropped. For such names up to 100 search results are read, and the links stay Google News links unless `newsFullText` is on.
+- Every article and app carries `match` (`confirmed` = tied to the company's website, `likely` = fits by name and context) and `matchReason`.
+- What could not be settled is not lost: up to 10 such articles are in `sections.news.uncertainItems` with the total in `uncertainCount`, apps with a similar name in `sections.apps.similarNames`. They are not in `newsLast30d`, `appsFound`, `appRating`, change tracking or the comparison.
 
 ## What changed since the previous report
 
