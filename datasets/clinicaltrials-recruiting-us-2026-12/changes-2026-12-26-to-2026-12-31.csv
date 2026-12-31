@@ -1,0 +1,96 @@
+nctId,title,change,field,before,after
+NCT07862205,EEG-Guided Transcranial Magnetic Stimulation for Adults With Depression,changed,startDate,2026-11-02,2027-02-02
+NCT06733558,Long-term Potentiation Disruption Underlying Cognitive Impairment in ECT,new,,,
+NCT07619534,Collection of CSF Samples From Participants With Metastatic Triple Negative Breast Cancer (TNBC) and HER2+ Breast Cancer With no Prior History Nor Active Radiographically Detectable Brain Metastases,changed,startDate,2026-12-20,2027-01-03
+NCT07594483,Regulated Stimulation for Optimized Network Activity and Therapeutic Equilibrium,changed,locationsCount,4,6
+NCT07960745,"Autologous T Cells Genetically Engineered to Express Drug-Regulatable, Inducible, and Membrane-Bound Interleukin 12 (DRIM-IL-12) and T-Cell Receptors Against Neoantigens (e.g., KRAS, p53) in Metastatic Solid Tumors",new,,,
+NCT07318805,A Study to Learn About the Study Medicine Called PF-08032562 in People With Advanced or Metastatic Solid Tumors,changed,locationsCount,24,26
+NCT07915609,A Study to Learn About Berobenatide Given Once Weekly in Adults With Knee Osteoarthritis and Overweight or Obesity With or Without Type 2 Diabetes (VESPER-OA 2),changed,locationsCount,33,47
+NCT07915609,A Study to Learn About Berobenatide Given Once Weekly in Adults With Knee Osteoarthritis and Overweight or Obesity With or Without Type 2 Diabetes (VESPER-OA 2),changed,countries,United States; Canada; Japan,United States; Canada; China; Japan
+NCT07781228,Supported Online Self-Help for Veterans With Depression in Primary Care,new,,,
+NCT07887620,Chatbot Utilization for Pedigree Creation and Cancer Risk Assessment in Cancer Genetic Counseling,changed,startDate,2026-11-01,2026-10-27
+NCT06134375,A Study of Tetrathiomolybdate (TM) Plus Capecitabine,changed,primaryCompletionDate,2031-06-26,2032-03-26
+NCT06134375,A Study of Tetrathiomolybdate (TM) Plus Capecitabine,changed,completionDate,2036-06-26,2037-03-26
+NCT06134375,A Study of Tetrathiomolybdate (TM) Plus Capecitabine,changed,locationsCount,3,4
+NCT07746271,Gestational Hypertension and Preeclampsia Blood Pressure (BP) Treatment Goals Less Than 140/90 vs. Less Than 160/110 mmHg: The GOALPOST Trial,changed,startDate,2026-11-06,2026-12-31
+NCT07062965,"A Study to Learn About the Study Medicine Called PF-07248144 in Combination With Fulvestrant in People With HR-positive, HER2-negative Advanced or Metastatic Breast Cancer Who Progressed After a Prior Line of Treatment.",changed,locationsCount,432,427
+NCT07062965,"A Study to Learn About the Study Medicine Called PF-07248144 in Combination With Fulvestrant in People With HR-positive, HER2-negative Advanced or Metastatic Breast Cancer Who Progressed After a Prior Line of Treatment.",changed,countries,United States; Argentina; Australia; Belgium; Brazil; Bulgaria; Canada; China; Czechia; Finland; France; Germany; Greece; Hungary; India; Israel; Italy; Japan; Mexico; Netherlands; New Zealand; Poland; Puerto Rico; Slovakia; South Africa; South Korea; Spain; Sweden; Taiwan; Turkey (Türkiye); United Kingdom,United States; Argentina; Australia; Belgium; Brazil; Bulgaria; Canada; China; Czechia; Finland; France; Germany; Greece; India; Israel; Italy; Japan; Mexico; Netherlands; New Zealand; Poland; Puerto Rico; Slovakia; South Africa; South Korea; Spain; Sweden; Taiwan; Turkey (Türkiye); United Kingdom
+NCT05463289,ACCESS 2: AI for pediatriC diabetiC Eye examS Study 2,changed,primaryCompletionDate,2026-12-30,2027-06-30
+NCT05463289,ACCESS 2: AI for pediatriC diabetiC Eye examS Study 2,changed,completionDate,2026-12-30,2027-06-30
+NCT06961955,5 vs. 9-day Course of Whole Breast Radiotherapy With Boost for Early-stage Breast Cancer,changed,acronym,FAST NOVEMBER,FAST-NOVEMBER
+NCT06961955,5 vs. 9-day Course of Whole Breast Radiotherapy With Boost for Early-stage Breast Cancer,changed,startDate,2025-05-21,2025-07-02
+NCT07616206,Cadisegliatin as Adjunctive Therapy to Insulin in Participants With Type 1 Diabetes Who Are Using Hybrid Closed Loop (HCL) Systems,changed,locationsCount,6,10
+NCT06559891,THRIVE- THerapeutic IntravasculaR Ultrasound (TIVUS™) REnal Denervation System Versus Sham for the Adjunctive Treatment of Hypertension,changed,locationsCount,51,60
+NCT06200155,Psilocybin-Assisted Psychotherapy in Patients With Advanced Cancer on Maintenance Therapy,changed,primaryCompletionDate,2026-12-31,2028-12-31
+NCT06200155,Psilocybin-Assisted Psychotherapy in Patients With Advanced Cancer on Maintenance Therapy,changed,completionDate,2026-12-31,2028-12-31
+NCT07356453,"A Study of PARG Inhibitor FORX-428 in Patients With Advanced Solid Tumors, Including Breast and Ovarian Cancer.",new,,,
+NCT07911566,Safety and Efficacy of the Fully Closed Loop iLet Bionic Pancreas in Adults With Type 1 and Type 2 Diabetes,new,,,
+NCT05768139,First-in-Human Study of Tersolisib (STX-478) as Monotherapy and in Combination With Other Antineoplastic Agents in Participants With Advanced Solid Tumors,changed,officialTitle,"First-in-Human Study of STX-478, a Mutant-Selective PI3Kα Inhibitor as Monotherapy and in Combination With Other Antineoplastic Agents in Participants With Advanced Solid Tumors","First-in-Human Study of Tersolisib, STX-478, a Mutant-Selective PI3Kα Inhibitor as Monotherapy and in Combination With Other Antineoplastic Agents in Participants With Advanced Solid Tumors"
+NCT05768139,First-in-Human Study of Tersolisib (STX-478) as Monotherapy and in Combination With Other Antineoplastic Agents in Participants With Advanced Solid Tumors,changed,enrollment,880,956
+NCT07122492,"A Targeted Electronic Health Approach to Reduce Fear of Recurrence in Breast Cancer Survivors, The FoRtitude Trial",new,,,
+NCT07675499,Exercise and Intranasal Insulin in Type 2 Diabetes,changed,startDate,2026-08-03,2026-12-18
+NCT07043738,Imaging- vs. Scalp-Targeted Accelerated TMS for Depression: The Number Needed to Scan Trial,new,,,
+NCT07599618,Evaluation of a Patient-Centered Decision-Making Support Tool for Older Adults With Advanced Breast Cancer and Their Care Partners,new,,,
+NCT07227038,Living Well With Advanced Breast Cancer,changed,primaryCompletionDate,2026-12-31,2027-07-31
+NCT07227038,Living Well With Advanced Breast Cancer,changed,completionDate,2026-12-31,2027-07-31
+NCT04771520,Avapritinib for the Treatment of CKIT or PDGFRA Mutation-Positive Locally Advanced or Metastatic Malignant Solid Tumors,changed,primaryCompletionDate,2026-12-31,2027-12-31
+NCT04771520,Avapritinib for the Treatment of CKIT or PDGFRA Mutation-Positive Locally Advanced or Metastatic Malignant Solid Tumors,changed,completionDate,2026-12-31,2027-12-31
+NCT07949760,"WOKVAC Vaccine to Prevent Brain Metastases in Metastatic HER2 Positive Breast Cancer, SHIELD Trial",new,,,
+NCT07511361,Study of Efficacy and Safety of Tonlamarsen in Participants With a Recent Hospitalization and a Concurrent Episode of Acute Severe Hypertension,changed,locationsCount,15,16
+NCT07871409,Home Self-administration of Maridebart Cafraglutide With Autoinjector in Adults Living With Obesity or Overweight,changed,locationsCount,25,32
+NCT06812247,Therapy Dog Visits for Patients Hospitalized With Traumatic Injuries,changed,primaryCompletionDate,2026-12,2027-05
+NCT06812247,Therapy Dog Visits for Patients Hospitalized With Traumatic Injuries,changed,completionDate,2026-12,2027-05
+NCT06085937,Feasibility and Safety of Ketamine for Suicidal Patients in the Emergency Department,changed,primaryCompletionDate,2026-04,2027-06
+NCT06085937,Feasibility and Safety of Ketamine for Suicidal Patients in the Emergency Department,changed,completionDate,2027-04,2027-12
+NCT07862114,A Study to Investigate the Effect of Omeprazole and Cyclosporine on Velzatinib in Healthy Participants,changed,primaryCompletionDate,2027-01-21,2027-03-24
+NCT07862114,A Study to Investigate the Effect of Omeprazole and Cyclosporine on Velzatinib in Healthy Participants,changed,completionDate,2027-01-21,2027-03-24
+NCT07342569,The WeACT Program for Family Caregivers of People Living With Dementia,changed,enrollment,40,30
+NCT07342569,The WeACT Program for Family Caregivers of People Living With Dementia,changed,primaryCompletionDate,2027-02,2027-03
+NCT07342569,The WeACT Program for Family Caregivers of People Living With Dementia,changed,completionDate,2027-02,2027-03
+NCT06238921,Sacituzumab Govitecan and Zimberelimab w/SRS in the Management of Metastatic Triple Negative Breast Cancer With Brain Metastases,changed,primaryCompletionDate,2027-02,2027-12
+NCT06238921,Sacituzumab Govitecan and Zimberelimab w/SRS in the Management of Metastatic Triple Negative Breast Cancer With Brain Metastases,changed,completionDate,2027-02,2027-12
+NCT07064473,"EASi-PROTKT™ - A Study to Test Vicadrostat (BI 690517) Taken Together With Empagliflozin in People With Type 2 Diabetes, High Blood Pressure, and Cardiovascular Disease",changed,locationsCount,1142,1143
+NCT07543120,An Open-label Extension Safety and Efficacy Study of QCZ484 in Hypertensive Patients.,changed,locationsCount,46,56
+NCT07662213,"A Study to Find Out if the Study Drug Elecoglipron Helps Adults With Type 2 Diabetes Mellitus by Comparing it With Semaglutide, a Medicine Already Used to Treat Type 2 Diabetes Mellitus",changed,locationsCount,210,213
+NCT05388643,Early Detection of Gestational Diabetes Mellitus in Pregnancy,changed,primaryCompletionDate,2026-12-01,2027-08-01
+NCT05388643,Early Detection of Gestational Diabetes Mellitus in Pregnancy,changed,completionDate,2026-12-01,2027-12-01
+NCT06195306,Low Dose Tamoxifen With or Without Omega-3 Fatty Acids for Breast Cancer Risk Reduction,changed,primaryCompletionDate,2027-01-01,2029-01-01
+NCT06195306,Low Dose Tamoxifen With or Without Omega-3 Fatty Acids for Breast Cancer Risk Reduction,changed,completionDate,2028-01-01,2030-01-01
+NCT07391774,"Testing Whether Hormone Therapy With Ribociclib is as Effective as Chemotherapy Followed by Hormone Therapy With Ribociclib for the Treatment of High Anatomic Stage Breast Cancer With Low Recurrence Risk, The RxFINE-Low Trial",changed,locationsCount,312,321
+NCT07527650,Study to Evaluate HM15275 in Subjects With Type 2 Diabetes Mellitus,changed,locationsCount,20,25
+NCT06636058,Digital InteGrated Behavioral treatmeNt for Comorbid obesITy and deprEssion Among Adults Aged 50 and Older,changed,title,Digital InteGrated Behavioral treatmeNt for Comorbid obesITy and deprEssion Among Racial and Ethnic Adults Age 50 and Older,Digital InteGrated Behavioral treatmeNt for Comorbid obesITy and deprEssion Among Adults Aged 50 and Older
+NCT06636058,Digital InteGrated Behavioral treatmeNt for Comorbid obesITy and deprEssion Among Adults Aged 50 and Older,changed,officialTitle,Digital InteGrated Behavioral treatmeNt for Comorbid obesITy and deprEssion Among Racial and Ethnic Adults Age 50 and Older (IGNITE),Digital InteGrated Behavioral treatmeNt for Comorbid obesITy and deprEssion Among Adults Aged 50 and Older (IGNITE)
+NCT05553353,Determining the Dose of Repetitive Transcranial Magnetic Stimulation for Depression After Spinal Cord Injury,changed,title,Dosing rTMS for Depression Post-SCI,Determining the Dose of Repetitive Transcranial Magnetic Stimulation for Depression After Spinal Cord Injury
+NCT05553353,Determining the Dose of Repetitive Transcranial Magnetic Stimulation for Depression After Spinal Cord Injury,changed,primaryCompletionDate,2027-04-15,2027-09-30
+NCT08013265,"Global Observational Study of Donor Umbilical Cord Stem Cell and Exosome Therapies Evaluating Safety and Outcomes for Neurological, Neurodegenerative, Musculoskeletal, Autoimmune, Urology, Cardiac, Pulmonary, Renal, Liver, Diabetes, Autism, Fertility",new,,,
+NCT07654374,A Study of Aleniglipron in Adults With Obesity or Overweight and Type 2 Diabetes Mellitus (ACCOMPLISH-2),changed,locationsCount,74,75
+NCT07909525,Addressing Financial Hardship in AYA Cancer Survivors Through the Use of the New LIFT UP Intervention,new,,,
+NCT04606446,Study of PF-07248144 in Advanced or Metastatic Solid Tumors,changed,locationsCount,43,41
+NCT07085767,Palazestrant in Combination With Ribociclib for the First-line Treatment of ER+/HER2- Advanced Breast Cancer,changed,locationsCount,219,228
+NCT07085767,Palazestrant in Combination With Ribociclib for the First-line Treatment of ER+/HER2- Advanced Breast Cancer,changed,countries,United States; Australia; Austria; Belgium; Brazil; Canada; Czechia; France; Germany; Greece; Hong Kong; Hungary; Israel; Italy; Malaysia; Netherlands; Poland; Portugal; Romania; South Korea; Spain; Taiwan; Thailand; United Kingdom,United States; Australia; Austria; Belgium; Brazil; Canada; Chile; Czechia; France; Germany; Greece; Hong Kong; Hungary; Israel; Italy; Malaysia; Mexico; Netherlands; Philippines; Poland; Portugal; Romania; South Korea; Spain; Taiwan; Thailand; United Kingdom
+NCT06586619,A Remotely Delivered Tai Chi/Qigong Intervention for Older People Living With HIV,changed,primaryCompletionDate,2029-07,2029-05
+NCT06586619,A Remotely Delivered Tai Chi/Qigong Intervention for Older People Living With HIV,changed,completionDate,2029-07,2029-05
+NCT07855900,SYNCHRONIZE®-START- A Study to Test Whether Survodutide Helps People Living With Overweight or Obesity Who do Not Have Diabetes to Lose Weight,changed,locationsCount,45,48
+NCT07979478,Study of Intramuscular Bretisilocin to Assess Adverse Events in Adult Participants With Major Depressive Disorder,new,,,
+NCT07749586,A Study to Evaluate ARV-6723 Alone and With Pembrolizumab in Participants With Advanced Solid Tumors,changed,locationsCount,5,7
+NCT06263660,Evaluation of a Keto-Like Supplement on Brain Responses to Emotional Stimuli in Depression,no longer listed,,,
+NCT05530512,Acupuncture Therapy and Hypertension,no longer listed,,,
+NCT06240325,Sleep Promotion Program Primary Care,no longer listed,,,
+NCT06502691,[18F]FTT Positron Emission Tomography for the Measurement of PARP Tumor Expression in Patients With Metastatic Breast Cancer,no longer listed,,,
+NCT07048574,"TIDES 2.0: Prevalence and Longitudinal Course of Depression, Anxiety, and Behavior Problems in Children With Cystic Fibrosis Under 12 Years of Age",no longer listed,,,
+NCT06453928,Starting Technology in At Risk Type 1 Diabetes Study,no longer listed,,,
+NCT07843849,Corticosteroid for Diabetic Macular Edema (DME) Study,no longer listed,,,
+NCT07834684,Singula Phase 0.1 Primary Care Pilot,no longer listed,,,
+NCT07565506,Phase 2a Dose Finding Study of Nu-3 Gel in Subjects With Mild iDFU,no longer listed,,,
+NCT05150691,A Phase 1/2a Study of DB-1303/BNT323 in Advanced/Metastatic Solid Tumors,no longer listed,,,
+NCT06518057,Hippocampal Avoidance in Craniospinal Irradiation for the Treatment of Leptomeningeal Metastases From Breast Cancer or Non-small Cell Lung Cancer,no longer listed,,,
+NCT06335771,Harnessing Macrophage Lysosomal Lipid Metabolism in Obesity,no longer listed,,,
+NCT06466135,Study of WAL0921 in Patients With Glomerular Kidney Diseases,no longer listed,,,
+NCT07579702,Efficacy of the Omnipod® 6 System Compared With the Omnipod® 5 System,no longer listed,,,
+NCT07360600,ACT Together: Implementing a Web-Based Program With Brief Coaching for Parents of Children With Disabilities in Pediatric Outpatient Clinics,no longer listed,,,
+NCT03572374,Talking to Employers and Medical Staff About Breast Cancer Treatment and Your Job,no longer listed,,,
+NCT05468034,Exercise in Metastatic Breast Cancer: EMBody,no longer listed,,,
+NCT06516640,Type 2 Continuous Glucose Monitoring Academy,no longer listed,,,
+NCT05570734,Latinos Understanding the Need for Adherence in Diabetes Using E-Health,no longer listed,,,
+NCT06663813,Enhancing Preventative Health Behaviors Among Emergency Department Hyperglycemic Patients,no longer listed,,,
+NCT05366270,Peripheral Neuroimmune Mechanisms of Hyperthermia,no longer listed,,,

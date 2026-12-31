@@ -1,13 +1,13 @@
 ---
 layout: default
 title: 'ClinicalTrials.gov studies recruiting in the US: diabetes, breast cancer, depression, hypertension (Dec 2026)'
-description: All 2,661 studies on ClinicalTrials.gov with status Recruiting and at least one United States site, matching the conditions diabetes, breast cancer, depression or hypertension, as of 26 December 2026. Collected with the Clinical Trials Scraper Apify Actor from the public ClinicalTrials.gov
+description: All 2,652 studies on ClinicalTrials.gov with status Recruiting and at least one United States site, matching the conditions diabetes, breast cancer, depression or hypertension, as of 31 December 2026. Collected with the Clinical Trials Scraper Apify Actor from the public ClinicalTrials.gov
 permalink: /datasets/clinicaltrials-recruiting-us-2026-12/
 store_url: https://apify.com/best_celerytop/clinical-trials-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=dataset-clinicaltrials-recruiting-us-2026-12
 store_label: Build your own version on Apify
 dataset:
   name: 'ClinicalTrials.gov studies recruiting in the US: diabetes, breast cancer, depression, hypertension (Dec 2026)'
-  description: All 2,661 studies on ClinicalTrials.gov with status Recruiting and at least one United States site, matching the conditions diabetes, breast cancer, depression or hypertension, as of 26 December 2026. Collected with the Clinical Trials Scraper Apify Actor from the public ClinicalTrials.gov API v2 in one run. Includes design, sponsor, enrollment, dates and site counts; site addresses, contacts and investigator names are left out. Condition matching follows the registry's own search, so related conditions (e.g. prediabetes, metastatic breast cancer) are included.
+  description: All 2,652 studies on ClinicalTrials.gov with status Recruiting and at least one United States site, matching the conditions diabetes, breast cancer, depression or hypertension, as of 31 December 2026. Collected with the Clinical Trials Scraper Apify Actor from the public ClinicalTrials.gov API v2 in one run. Includes design, sponsor, enrollment, dates and site counts; site addresses, contacts and investigator names are left out. Condition matching follows the registry's own search, so related conditions (e.g. prediabetes, metastatic breast cancer) are included.
   keywords:
   - clinical trials
   - ClinicalTrials.gov
@@ -17,7 +17,7 @@ dataset:
   - depression
   - hypertension
   - healthcare
-  collected_at: '2026-12-26'
+  collected_at: '2026-12-31'
   source_url: https://clinicaltrials.gov/
   column_names:
   - nctId
@@ -58,9 +58,11 @@ dataset:
   - url
 ---
 
-All 2,661 studies on ClinicalTrials.gov with status Recruiting and at least one United States site, matching the conditions diabetes, breast cancer, depression or hypertension, as of 26 December 2026. Collected with the Clinical Trials Scraper Apify Actor from the public ClinicalTrials.gov API v2 in one run. Includes design, sponsor, enrollment, dates and site counts; site addresses, contacts and investigator names are left out. Condition matching follows the registry's own search, so related conditions (e.g. prediabetes, metastatic breast cancer) are included.
+All 2,652 studies on ClinicalTrials.gov with status Recruiting and at least one United States site, matching the conditions diabetes, breast cancer, depression or hypertension, as of 31 December 2026. Collected with the Clinical Trials Scraper Apify Actor from the public ClinicalTrials.gov API v2 in one run. Includes design, sponsor, enrollment, dates and site counts; site addresses, contacts and investigator names are left out. Condition matching follows the registry's own search, so related conditions (e.g. prediabetes, metastatic breast cancer) are included.
 
-**Download:** [data.csv](data.csv) (2,661 rows, 36 columns, UTF-8, header row). License for this compiled table: CC BY 4.0; the underlying records belong to ClinicalTrials.gov (U.S. National Library of Medicine) and keep their own terms. Collected on 2026-12-26 with the Apify Actor [best_celerytop/clinical-trials-scraper](https://apify.com/best_celerytop/clinical-trials-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=dataset-clinicaltrials-recruiting-us-2026-12) in 9 seconds; run id `ZwHcgqACzKRdlRn8B`.
+**Download:** [data.csv](data.csv) (2,652 rows, 36 columns, UTF-8, header row). License for this compiled table: CC BY 4.0; the underlying records belong to ClinicalTrials.gov (U.S. National Library of Medicine) and keep their own terms. Collected on 2026-12-31 with the code of the Apify Actor [best_celerytop/clinical-trials-scraper](https://apify.com/best_celerytop/clinical-trials-scraper?utm_source=open-data-scrapers&utm_medium=github-pages&utm_campaign=dataset-clinicaltrials-recruiting-us-2026-12) (first version: 2026-12-26).
+
+**What changed since 26 December:** [changes-2026-12-26-to-2026-12-31.csv](changes-2026-12-26-to-2026-12-31.csv) (95 rows): one row per new or no longer listed record and one row per edited field, with the values before and after.
 
 ## Columns
 
