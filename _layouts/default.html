@@ -56,6 +56,10 @@
       <figure class="shot"><a href="{{ page.shot | relative_url }}"><img src="{{ page.shot | relative_url }}" alt="Example output of {{ page.title }}" loading="eager"></a><figcaption>{{ page.shot_caption }}</figcaption></figure>
       {% endif %}
       {{ content }}
+      {% if page.store_url contains "apify.com/best_celerytop/" %}{% unless page.url contains "/datasets/" %}
+      <h2 id="data-quality">Data quality record</h2>
+      <p>Every run also writes a <code>DATA_QUALITY</code> record. It says whether the result is complete, limited by a row or spending limit, or incomplete, where and when the rows were read, what is missing and why, and how many rows have a value in each column.</p>
+      {% endunless %}{% endif %}
       {% if page.n8n %}
       <section class="automation">
         <h2 id="ready-made-automation">Ready-made n8n workflow</h2>
