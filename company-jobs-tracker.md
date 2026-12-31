@@ -170,6 +170,7 @@ With `trackChanges` on, the first run returns the current jobs marked `baseline`
 - 7,300+ career sites that had at least one open job when the directory was checked in December 2026: about 4,700 on Greenhouse and about 2,600 on Ashby. Their addresses come from the public Common Crawl web archive.
 - It is a large sample, not every employer: mostly technology and other fast-growing companies, with a lean towards the USA. Companies on other hiring systems are not part of it; add those by name or address.
 - Boards are read live. The first search begins at a random company; the search stops at `maxItems`, and **the same search run again goes on with the companies it did not reach**, so with repeated runs every company gets its turn. The position is kept in the store `company-jobs-tracker-state` in your account.
+- A full pass over the whole directory takes about ten minutes with 2,048 MB of memory and more than half an hour with the default 512 MB, because Apify gives a run more processor time with more memory. For such a search set 2,048 MB in the run options: the run ends sooner, so the platform usage stays about the same. The log shows the progress.
 - In a directory search keywords are matched against the job title (and the description, if you switch that on), not the department.
 - To follow a search every day, add `"onlyNew": true` and set `maxItems` high enough for a full pass.
 
