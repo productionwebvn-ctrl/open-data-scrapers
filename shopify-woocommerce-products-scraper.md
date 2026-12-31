@@ -33,6 +33,7 @@ One row per product (or per variant, see below) in the dataset:
 | `sku`, `rating`, `reviewCount` | SKU of single-variant products; average rating and review count (WooCommerce only) |
 | `createdAt`, `updatedAt`, `publishedAt` | product dates (Shopify only; the WooCommerce Store API has none) |
 | `previousPrice`, `priceChange`, `priceChangePercent`, `priceChanged`, `firstSeen` | comparison with the previous run (`priceChanged` is `null` for a product seen for the first time) |
+| `priceMin30d`, `priceMax30d`, `priceChange30dPercent`, `isLowest30d`, `wasPriceSeen30d`, `trackedDays`, `priceHistory` | up to 30 days of price history, see [Price history](#price-history) |
 | `capturedAt` | when the row was read |
 
 With **One row per variant** on, each row is one variant with its own `variantId`, `variantTitle`, `sku`, `options`, `price`, `compareAtPrice` and `available`.
@@ -64,6 +65,23 @@ Example input:
 }
 ```
 
+## Price history
+
+With **Track price changes** (on by default) or catalog tracking on, every run adds to a price history of up to 30 days. Schedule the run daily and each row shows where the price stands:
+
+| Field | Meaning |
+| --- | --- |
+| `priceMin30d`, `priceMax30d` | lowest and highest price seen |
+| `priceChange30dPercent` | current price against the price at the start of the window |
+| `isLowest30d` | the current price is the lowest seen |
+| `wasPriceSeen30d` | was the crossed-out "was" price really charged? `true` when that price or a higher one was seen, `false` only after 30 full days without it, `null` when the history is too short or the variants have different prices |
+| `trackedDays` | how many days the history covers, so you know how much the other columns are worth |
+| `priceHistory` | the points `{ at, price }`, one per change |
+
+The run also writes a page, `PRICE_HISTORY.html`, to the key-value store: the products whose price moved, biggest falls first, each with a price line (the same data as JSON: `PRICE_HISTORY`, up to 500 products).
+
+The history knows only the prices your runs have seen: a short sale between two runs is missing, and the first run has nothing to compare with. When a store answers in another currency, the history starts again. `wasPriceSeen30d` is a hint for a closer look, not a legal finding.
+
 ## Only what changed: catalog tracking
 
 Switch on **Only catalog changes since the last run** (`trackCatalogChanges`) and the dataset holds just the differences since the previous run of each store. The first run stores the starting point and returns **no rows**; from the second run on you get one row per product (or variant) that changed.
@@ -74,7 +92,6 @@ Switch on **Only catalog changes since the last run** (`trackCatalogChanges`) an
 | `changeTypes` | all kinds that apply, for example sold out **and** repriced; `changeType` is the first of them |
 | `changes` | list of `{ field, from, to }` with the old and new values |
 | `previousPrice`, `priceChange`, `priceChangePercent`, `previousAvailable` | the previous state |
-| `priceMin30d`, `priceMax30d`, `priceHistory` | lowest and highest price of the last 30 days and the price points `{ at, price }`. A point is stored only when a run sees a new price, so the history starts with your first run and knows only the prices seen by your runs |
 | `firstSeenAt`, `lastSeenAt`, `removedAt`, `returned` | when tracking first and last saw the product; `returned` marks one that came back after being removed |
 
 How false alarms are avoided:
