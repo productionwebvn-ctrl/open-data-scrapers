@@ -36,6 +36,12 @@ No login, no browser, no proxies, no API keys.
 | `includeRegistration` | boolean | Registration data over RDAP. Default `true`. |
 | `includeDns` | boolean | DNS records, email setup and DKIM selectors. Default `true`. |
 | `dkimSelectors` | array | DKIM selectors to test. The default list covers about 40 selectors of the common mailbox and sending services; clear it to skip DKIM. |
+| `trackChanges` | boolean | Compare every domain with its previous check. Default `false`. |
+| `trackingName` | string | Name of the history. Use one per schedule. Default `default`. |
+| `onlyChanged` | boolean | With change tracking: save only domains that changed or have an alert. Default `false`. |
+| `trackIpChanges` | boolean | With change tracking: report changed A/AAAA addresses too. Default `false`. |
+| `checkSsl` | boolean | Read the SSL certificate on port 443. Default `false`. |
+| `alertDays` | integer | Add an `alerts` list for anything expiring within this many days. Default `0` (off). |
 | `maxItems` | integer | Maximum number of domains checked in one run, name ideas x zones included. Default `1000`. |
 
 ### Example input
@@ -90,6 +96,30 @@ Example input:
 }
 ```
 
+## Change tracking, certificates and alerts
+
+**Track changes.** The first check of a domain is stored as the starting point (`changeType: "baseline"`). Every later run compares and adds:
+
+| Field | Meaning |
+|---|---|
+| `changeType` | `baseline`, `changed`, `unchanged` or `not read` |
+| `changeSummary` | the changes in one line, for example `Registrar: A -> B; MX: added 10 mx.new.com` |
+| `changes` | the same as data: `field`, `from`, `to`, and for lists `added` and `removed` |
+| `notCompared` | parts that could not be compared this time, for example `registration` when the registry did not answer |
+| `previousCheckAt` | the check this row is compared with |
+
+Compared are: availability, registrar, expiry date, status, nameservers (registry and DNS), DNSSEC, MX, email provider, SPF, DMARC, DKIM selectors, whether the domain has a website address, and with `checkSsl` the certificate's issuer and whether it is trusted. A renewed certificate from the same issuer is not reported as a change.
+
+A failed lookup is not a change: if a registry or a DNS server does not answer, the earlier values are kept and compared again next time. The order of DNS answers does not matter. A change that did not fit into the run's spending limit is reported by the next run. IP addresses are left out unless you switch on `trackIpChanges`, because CDNs rotate them. The history is kept in the key-value store `domain-lookup-changes` in your account.
+
+**SSL certificate.** With `checkSsl` the Actor opens one TLS connection to port 443 of the domain itself (not `www.`) and adds `sslTrusted`, `sslIssuer`, `sslSubject`, `sslValidFrom`, `sslExpiresAt`, `sslDaysLeft` and `sslError`. When there is no HTTPS server the fields are `null` and `sslError` says why. Large sites use several certificates at once; you see the one served to this connection.
+
+**Alerts.** With `alertDays` above 0 every row has an `alerts` list, empty when all is well. Types: `domain_expiring`, `domain_expired`, `certificate_expiring`, `certificate_expired`, `certificate_not_trusted`. An alert is repeated in every run until it is solved. Registries that do not publish an expiry date (.de, .uk) cannot trigger a domain alert.
+
+```json
+"alerts": [{ "type": "certificate_expiring", "daysLeft": 12, "expiresAt": "2027-01-12T23:59:59.000Z", "message": "Certificate expires in 12 day(s)" }]
+```
+
 ## How to run it
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
@@ -107,7 +137,7 @@ It returns the same registration facts. RDAP is the protocol that ICANN introduc
 Most registries redact it for privacy, and this Actor does not collect contact data at all.
 
 **Can I run it on a schedule?**
-Yes. Use Apify Schedules to re-check your list daily or weekly and compare `daysUntilExpiry` or `availability` between runs.
+Yes. Use Apify Schedules to re-check your list daily or weekly, with `trackChanges` on to see what changed and `alertDays` to be warned before something expires.
 
 **How do I check the age of a domain in bulk?**
 Paste the domains and run. Every row carries `createdAt` and `domainAgeDays` from the registry's RDAP record.

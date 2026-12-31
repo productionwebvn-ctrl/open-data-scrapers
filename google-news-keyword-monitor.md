@@ -33,6 +33,7 @@ One row per article in the dataset:
 | `publishedAt` | publication time (ISO 8601, UTC) |
 | `description` | Google's snippet as plain text: headline and publisher, for top stories the related headlines (not the article body) |
 | `articleText`, `articleHeadline`, `articleAuthor`, `articlePublishedAt`, `articleImage`, `articleWordCount`, `articleNote` | with **Fetch article text** on: the article body as plain text with its metadata from the publisher page, or `articleNote` saying why there is none |
+| `storyId`, `storySize`, `storyPublishers`, `isMainArticle` | only with **Group articles about the same story**: which story the article belongs to, how many articles and different publishers of this run cover it, and whether this row is the story's earliest article |
 | `guid` | Google's article id, the key used for deduplication |
 | `language`, `country` | the edition the article came from |
 | `firstSeen` | `true` in only-new mode (every returned row is new); `null` otherwise |
@@ -64,9 +65,16 @@ Example input:
     "stateStoreName": "acme-news-seen",
     "includeDescription": true,
     "resolveLinks": true,
-    "fetchArticleText": true
+    "fetchArticleText": true,
+    "groupSimilar": true
 }
 ```
+
+## Stories and digest
+
+**Group articles about the same story** (`groupSimilar`, off by default): the headlines of all articles in the run are compared and the ones about the same story get the same `storyId`. No row is dropped. The run also writes a digest to the key-value store, `DIGEST.html` (a page to read or e-mail) and `DIGEST` (JSON), with the stories that most publishers wrote about on top. `storyWindowHours` (default 72) limits how long after its first article a story can grow. Switch on **Save only the main article of each story** (`onlyMainArticle`) to get one row per story, its earliest article; the others are listed in the digest, with Google links.
+
+Story grouping compares words in headlines; it does not understand them. The same event under very different headlines can stay split in two stories, and template headlines ("Stock X on Monday", "Stock X on Tuesday") can be joined. It works within one language and within one run: a story continued tomorrow gets a new group unless its first article is in that run as well.
 
 ## How to run it
 

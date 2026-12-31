@@ -61,6 +61,50 @@ Example input:
 }
 ```
 
+## What changed since the previous report
+
+Switch on **Track changes** (`trackChanges`), schedule the run, and every row also says what is different since the previous report of that company:
+
+| In `changes` | What is reported |
+| --- | --- |
+| `jobs` | jobs opened, closed and edited, and the balance per department |
+| `news` | articles not seen before and published since the previous report |
+| `shop` | products added and removed, price changes with percent, sold out, back in stock |
+| `apps` | store rating and number of ratings, before and after |
+| `contacts`, `technologies` | general email addresses, phones, social profiles, address, and the software the website is built with |
+| `registration`, `dns` | registrar, expiry date, nameservers; mail provider, MX, SPF, DMARC, DKIM |
+| `notCompared` | sections that could not be compared this time, and why |
+
+`changeType` is `baseline` (first report), `changed`, `unchanged` or `not compared`; `changeSummary` puts it in one line, for example `Jobs: 3 opened, 1 closed (Engineering +2/-1) | Shop: 2 price changes`. The Markdown and HTML reports get a "What changed" chapter.
+
+How it avoids false alarms:
+
+- **A section that failed is not compared**, and its earlier state is kept. A blocked career page never means "all jobs closed".
+- **Lists cut by a limit** (`maxJobs`, `maxNews`, `maxProducts`) never report removals, and an unknown item counts as new only if its date is later than the previous report. For complete job and product tracking, set the limits above the size of the lists; the defaults of 50 jobs and 30 products are too low for larger companies.
+- A contact, a technology or a domain record that disappears is reported when two reports in a row lack it. The same goes for jobs on Workday, SmartRecruiters, SAP SuccessFactors and Oracle, and whenever more than half of a list (five items or more) vanishes at once.
+- If the company name read from the homepage changes, news and apps start afresh, because they are searched by that name.
+- A company whose last open job closed may look the same as one whose job board cannot be found. This is reported as `not compared`, not as closed jobs.
+
+Tracking starts no additional runs: it compares the rows the sections return anyway. The history is kept in the key-value store `company-report-changes` in your account. Use one `trackingName` per schedule. Email addresses that look like a person's are not stored in it.
+
+## Comparing and selecting companies
+
+- **Comparison table** (`compareCompanies`): `COMPARISON.html` and `COMPARISON` (JSON) in the key-value store show all companies of the run side by side. A section that failed is marked "not read", never shown as zero.
+- **Filters**: keep only companies with at least `filterMinOpenJobs` open jobs, with one of `filterJobKeywords` in a job title, or with a Shopify or WooCommerce shop (`filterHasShop`). A company has to meet all criteria you set. Companies left out are listed with the reason in `SUMMARY`. If a criterion could not be checked because its section failed, the company is kept with `filterResult: "could not check"`. The sections still have to run to check the job filters, so a filter by jobs does not make the run cheaper; the shop filter does, because the homepage alone often settles it.
+
+## How far you can trust each section
+
+Every row has `dataQuality` with one entry per section:
+
+```json
+"dataQuality": {
+    "jobs": { "status": "partial", "reason": "the job list was cut at 50 (\"Max jobs per company\")", "checkedAt": "2026-12-31T08:00:12.000Z", "source": "Greenhouse (public job board)", "itemsRead": 50 },
+    "shop": { "status": "not found", "reason": "the homepage shows neither Shopify nor WooCommerce", "checkedAt": "2026-12-31T08:00:40.000Z", "source": "homepage of example.com", "itemsRead": 0 }
+}
+```
+
+`ok`: read completely. `partial`: usable, but the list was cut or part of the source did not answer. `not found`: the source was read and has nothing. `failed`: the section could not be read, so an empty value means "unknown", not "none".
+
 ## How to run it
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
