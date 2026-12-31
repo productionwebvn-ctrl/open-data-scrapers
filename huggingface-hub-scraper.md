@@ -21,7 +21,7 @@ The Actor uses the official Hugging Face Hub API. No login, no browser, no proxi
 - **Model selection**: every text-generation model under Apache-2.0 with 7 billion parameters or less, sorted by downloads, with file sizes to judge the download.
 - **Dataset discovery**: datasets by task, language and size category with licenses and descriptions.
 - **Compliance and due diligence**: licenses, gated status, base models and training datasets of the models a team uses.
-- **Monitoring**: schedule a run sorted by "Recently created" for an author or task to catch new releases.
+- **Monitoring**: schedule a run sorted by "Recently created" for an author or task to catch new releases, or switch on `trackChanges` to see which repositories are growing.
 
 ## Input
 
@@ -40,6 +40,9 @@ The Actor uses the official Hugging Face Hub API. No login, no browser, no proxi
 | `ids` | array | Specific repositories, for example `meta-llama/Llama-3.1-8B-Instruct`. |
 | `includeDetails` | boolean | Add license, base model, parameters, architecture, files, storage, inference status. Default `true`. |
 | `includeReadme` | boolean | Add the full README text. Default `false`. |
+| `trackChanges` | boolean | Compare every repository with the previous run. Default `false`. |
+| `trackingName` | string | Name of the history. Use one per schedule. Default `default`. |
+| `hfToken` | string | Optional read-only Hugging Face token; raises the Hub's request limit. |
 | `maxFilesPerItem` | integer | Cap on the file list. Default `100`. |
 | `maxItems` | integer | Maximum number of repositories saved. Default `100`. |
 
@@ -101,6 +104,26 @@ Example input:
 }
 ```
 
+## Growth between runs
+
+Switch on `trackChanges` and schedule the run. The first run is the starting point (`changeType: "baseline"`); every later run adds to each row:
+
+| Field | Meaning |
+|---|---|
+| `changeType` | `new` (not seen in this history before), `changed` or `unchanged` |
+| `downloadsChange`, `downloadsChangePercent`, `previousDownloads` | movement of the 30-day download count since the previous check |
+| `likesChange` | likes gained or lost |
+| `changedFields` | what is different: `downloads`, `likes`, `lastModified` (a new commit), `license`, `gated` |
+| `previousCheckAt` | the check this row is compared with |
+
+`downloads` is a rolling 30-day figure, so `downloadsChange` is the movement of that figure, not the number of downloads since the last run. `new` means new to your history: a repository that climbed into a list cut by `maxItems` is `new` as well, so check `createdAt` for real releases. Repositories that drop out of the list are not reported. The history is kept in the key-value store `huggingface-changes` in your account.
+
+## Speed and the Hub's request limit
+
+With `includeDetails` on, every repository needs one extra request, and the Hub allows 500 anonymous requests per 5 minutes. The Actor reads the remaining allowance from the Hub's answers and waits for the next window when it is used up, so 1,000 repositories with details take 5 to 10 minutes. A free Hugging Face token raises the limit; switching details off avoids it.
+
+An example of the result: [the top 1,000 models on 26 and 31 December 2026](/open-data-scrapers/datasets/huggingface-top-models-by-downloads/) with the change table.
+
 ## How to run it
 
 1. Open the Actor in Apify Store and click **Try for free** (an Apify account is free, no card needed).
@@ -119,6 +142,9 @@ No. Only public repositories are listed by the Hub API without authentication.
 
 **How do I get download counts for Hugging Face models?**
 Filter by task, author or keyword and run. Every row has `downloads` (last 30 days), `likes` and the trending score.
+
+**How do I find the fastest growing models?**
+Schedule a daily or weekly run with `trackChanges` on and sort the rows by `downloadsChange` or `downloadsChangePercent`.
 
 **Does Hugging Face have a public API?**
 Yes, the Hub API. Public models, datasets and Spaces need no token, and the Actor uses it directly.
